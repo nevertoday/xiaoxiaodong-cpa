@@ -1,0 +1,87 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 0
+need: Nothing; just read
+description: What CLIProxyAPI is, what it does for you, what it doesn't, and what you need. Read this before deciding to go on.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Q from "../../../components/Q.astro";
+
+## What this step is
+
+By the end of this page you'll know what CLIProxyAPI can and can't do for you, and whether it's worth your time. Nothing to set up yet.
+
+## In one sentence
+
+<Term k="CLIProxyAPI" /> is a program the XXD VPS guide installed on your server along the way. It turns your own AI accounts (ChatGPT, say) into an <Term k="接口" text="API" />: one address plus one key. Give those two to any AI tool and it runs on your account.
+
+Think of a travel plug adapter. Your ChatGPT account only fits ChatGPT's own app. Put the adapter in between and Cherry Studio, Codex, Claude Code and your own small programs can all plug into it.
+
+## What it does for you
+
+- **One account, many tools.** The ChatGPT plan you already pay for works in Cherry Studio, Codex and Claude Code, with no separate API to buy.
+- **One address, several providers.** ChatGPT, Kimi, Grok, Gemini and DeepSeek can all sit behind the same address. You set up a tool once and switch <Term k="模型" text="models" /> by changing a name.
+- **Images.** A ChatGPT account includes image models (`gpt-image-…`), and it's what the author uses for images. They are on the free plan's list too; how much a free account can make is up to OpenAI.
+- **Works from mainland China.** Requests leave from your overseas server, so the account always sees the same address.
+
+## What it isn't
+
+<Callout type="warn" title="Read these four first">
+
+- **It doesn't create quota.** It always spends your own account's <Term k="额度" text="quota" /> and money. A free ChatGPT plan stays exactly as generous as before.
+- **If you only chat in the ChatGPT or Claude apps, you don't need it.** The apps already work; there's nothing to route around.
+- **It isn't for sharing.** Connect only your own accounts, and keep the API to yourself.
+- **Don't connect a Claude subscription.** Anthropic's policy doesn't allow plugging a Claude subscription into tools like this.
+
+</Callout>
+
+## Is it for you?
+
+**Yes, if you:**
+
+- already pay for ChatGPT (or Kimi, or Grok) and want it in other tools;
+- want a chat app like Cherry Studio, or a coding tool like Codex or Claude Code, without buying API credit;
+- want to make images in bulk, or write a small program of your own.
+
+**No, if you:**
+
+- only chat in the official apps;
+- want to hand the API to friends or sell access;
+- mostly rely on a Claude subscription.
+
+## Which accounts work
+
+The short version: **one ChatGPT account is enough, and the free plan works.** For every provider, whether it works, which models you get and where the catch is, see [Supported models](/en/models/). Each verdict links to its source.
+
+## What you need
+
+| Item | What it's for | If you don't have it |
+|---|---|---|
+| Your login-info file | Holds the management center address and both keys | You get it at the end of the [XXD VPS Guide](https://vps.xiaoxiaodong.ai); it's on your desktop |
+| An AI account of your own | The account your tools will use | A free ChatGPT plan is fine |
+| A browser on your computer | To open the management center and add accounts | Required |
+| The AI tool you want to use | Connected in step 4 | Optional for now; step 3 confirms it works without one |
+
+## How long it takes
+
+About 20 minutes the first time. You can finish without typing commands; step 3 has one optional command you copy and paste.
+
+## Stuck?
+
+<Q q="I don't have a server yet?">
+Do the [XXD VPS Guide](https://vps.xiaoxiaodong.ai) first. It installs CLIProxyAPI along the way; then come back to step 1.
+</Q>
+<Q q="I only have free ChatGPT. Is it worth it?">
+Yes, it connects. The free plan has a few chat models, and image models are on its list, but whether it can actually make images, and how many, is up to OpenAI. The quota is still the free plan's, so when it runs out you wait for it to reset.
+</Q>
+<Q q="Could it steal my account?">
+It's open source: anyone can read the code on [GitHub](https://github.com/router-for-me/CLIProxyAPI). It runs on your own server, your sign-ins are stored on that server, and only you hold the keys.
+</Q>
+
+<Checkpoint id="what" items={[
+  "I understand it spends my own account's quota and adds none",
+  "I'm sure I need it, not just the official apps",
+  "I have my login-info file and at least one AI account of my own",
+]} />

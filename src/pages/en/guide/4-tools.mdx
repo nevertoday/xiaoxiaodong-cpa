@@ -1,0 +1,73 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 4
+need: Your API base URL, API key and a model name; the AI tool you want to use
+description: Put your API into Cherry Studio, Codex, Claude Code or your own code. Most tools need just three fields.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Q from "../../../components/Q.astro";
+
+## What this step is
+
+Enter your API in the AI tool you want to use. Most tools need three fields; fill them in and send a message to try it.
+
+## The general recipe
+
+| What the tool calls it | What to enter |
+|---|---|
+| API address, <Term k="Base URL" />, Endpoint | The "API base URL" from your login-info file: `https://YOUR-IP:8318/v1` |
+| <Term k="API Key" text="API key" />, Secret | The "API key" from your login-info file |
+| Model | A name from your list in step 3, such as `gpt-6-luna` |
+
+When a tool asks for the provider type, choose **OpenAI** or **<Term k="OpenAI 兼容" text="OpenAI-compatible" />**.
+
+<Callout type="tip">
+The official docs' examples use `http://127.0.0.1:8317`. That address only works on the server itself, not on your computer. When you follow the official docs, use `https://YOUR-IP:8318` instead.
+</Callout>
+
+## One address, three formats
+
+Your server speaks three formats at once. Use the address for the format your tool speaks:
+
+| Format | Address | Used by |
+|---|---|---|
+| OpenAI | `https://YOUR-IP:8318/v1` | Most tools: Cherry Studio, Codex, your own code |
+| Claude (Anthropic) | `https://YOUR-IP:8318`, **without** `/v1` | Claude Code |
+| Gemini | `https://YOUR-IP:8318`, with the API under `/v1beta/…` | Tools that only speak Gemini's format |
+
+The format doesn't have to match the account; the program translates. Claude Code speaks Claude's format, for example, yet it can run on your ChatGPT account.
+
+## Pick a tool
+
+- **[Cherry Studio](/en/howto/cherry-studio/)**: a desktop chat app; fill in three fields and go. Start here if this is your first time.
+- **[Codex CLI](/en/howto/codex-cli/)**: the Codex you installed in the VPS guide. It's already signed in to ChatGPT, so change it only if you want models from your other accounts.
+- **[Claude Code](/en/howto/claude-code/)**: Anthropic's coding tool. Pointing the tool at your API is fine, even with a ChatGPT account behind it.
+- **[Your own code](/en/howto/own-code/)**: OpenAI's official library for Python or JavaScript, with two lines changed. It can make images too.
+
+For Factory Droid, OpenCode, Grok Build and PI agent, the [official CLIProxyAPI docs](https://help.router-for.me/) have the settings. Remember to use `https://YOUR-IP:8318` as the address.
+
+<Callout type="no">
+Never put the API key in code or config you upload to GitHub. Keep it in an environment variable, or in a config file that stays on your own computer.
+</Callout>
+
+## Stuck?
+
+<Q q="The tool's connection check fails?">
+Go back to step 3 and confirm your browser lists the models. If it does, look at the address in the tool: some tools want `/v1` on the end and some must not have it, so try both.
+</Q>
+<Q q="The tool says 401?">
+Wrong API key, or the management login key entered by mistake.
+</Q>
+<Q q="The tool's model list is empty?">
+Your server has no accounts yet; go back to step 2. After adding one, click the tool's refresh or "fetch models" button.
+</Q>
+<Q q="The model I want isn't in the tool?">
+Your server doesn't have it. Check [Supported models](/en/models/) for an account that offers it.
+</Q>
+
+<Checkpoint id="tools" items={[
+  "I entered the address, API key and a model in at least one tool",
+  "I sent a message in that tool and got an answer",
+]} />

@@ -1,0 +1,74 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 5
+need: Nothing; come back when you need it
+description: How quota works, what to do when an account drops, how the program updates itself, and how to keep your two keys safe.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Q from "../../../components/Q.astro";
+
+## What this step is
+
+Once it's set up, there's little to look after. This page covers the four things that come up: quota, dropped accounts, updates and keys. Come back when one of them does.
+
+## How quota works
+
+- **It spends your own account's <Term k="额度" text="quota" />.** A free ChatGPT plan has the free plan's allowance, Plus has Plus's. Connecting adds nothing.
+- **ChatGPT has a 5-hour limit and a weekly limit.** **Quota Management** in the management center shows what each signed-in account has left and when it resets.
+- **When it runs out, tools get a `429`.** Wait for the reset, or add another account of your own. With several accounts from one provider, the program takes turns by default.
+- **For pay-as-you-go keys, check spending on the provider's site.** DeepSeek, the OpenAI API and the like bill by usage. CLIProxyAPI dropped its usage dashboard in v6.10.0.
+
+## When an account drops
+
+- **Tools suddenly fail? Look at Auth Files first.** If an account shows as invalid or expired, sign in again under **OAuth Login**. An <Term k="OAuth" /> pass expires, and the provider can revoke it; that's normal.
+- **Antigravity shows `TOS_VIOLATION`:** Google has cut off that sign-in, and the program disables it for good. It won't come back, so delete the entry. This is why you don't use your main Google account for it.
+- **A pasted key stopped working:** usually the provider balance ran out or the key was deleted. Check on the provider's site.
+
+## It updates itself
+
+Nothing for you to do:
+
+- Every 30 minutes it checks for a new stable release. If there is one, it waits until no request is running, then switches in about a second, so an answer in progress isn't cut off. It checks itself afterwards and rolls back if the new version fails.
+- The model list refreshes every 3 hours. When a provider releases a new model, it shows up in your list after a while.
+- Config and account sign-in files are backed up daily, with the last 7 kept.
+
+## Keeping your two keys safe
+
+<Callout type="no" title="Your keys are door cards">
+Whoever holds the API key or the management login key can use it. Don't post them in group chats, screenshot them or upload them to GitHub. Add only your own accounts and don't share the API: the quota drains fast, and it may break the AI services' terms.
+</Callout>
+
+If you think your API key has leaked:
+
+1. Click **Config Panel** on the left of the management center and find **Client API Keys**.
+2. Add a new key (**Generate** makes one for you) and save the configuration.
+3. Put the new key into your tools and check they work.
+4. Come back, delete the old key and save.
+5. Update the "API key" line in your login-info file too.
+
+Note that the VPS guide still remembers the old key. If you later ask Codex to export the login-info file again, it will print the old one, and the VPS self-check will report a failure on its CLIProxyAPI `/v1/models` item. In both places, go by the new key you wrote down.
+
+## Two things to leave alone
+
+- **The "sponsor relays":** the one-click providers in the management center are ads, not CLIProxyAPI features.
+- **Settings in Config Panel you don't understand:** the defaults are what the VPS guide set up. A wrong change can take the whole API down.
+
+## Stuck?
+
+<Q q="Everything worked yesterday; today every tool fails?">
+Check account status under **Auth Files** first and sign in again if needed. If the accounts look fine, see whether **Quota Management** shows the quota used up.
+</Q>
+<Q q="Can an update lose my accounts?">
+No. An update replaces only the program; your config and sign-in files stay put, and they're backed up daily.
+</Q>
+<Q q="A new model came out. Why isn't it in my list?">
+The list refreshes every 3 hours, so give it time. A model your plan doesn't include won't show up however long you wait.
+</Q>
+
+<Checkpoint id="daily" items={[
+  "I know a used-up quota shows as 429, and Quota Management shows when it resets",
+  "I know a dropped account means signing in again under OAuth Login",
+  "My two keys live only on my own computer, and I haven't sent them to anyone",
+]} />

@@ -1,0 +1,26 @@
+// English FAQ: same groups and order as faq.js.
+export const FAQ_EN = [
+  { id: "worth", title: "Is it worth it?", items: [
+    ["Do I need this at all?", "If you only chat in the ChatGPT or Claude apps, **no**. The apps already work. You need it when you want the accounts you already pay for inside other tools, such as Cherry Studio, Codex, Claude Code or a small program of your own, or when you want to make images in bulk."],
+    ["Will it give me more quota or save money?", "No extra quota. It always spends your own account's quota and money, and a free plan stays a free plan. What you save is different: you don't buy a separate API for every tool."],
+    ["Is this allowed?", "Depends on the account. **ChatGPT**: OpenAI has said accounts can be used this way, and it's the author's main account. **Claude subscription**: Anthropic's policy doesn't allow it, so don't connect one. For other providers, their own terms decide. Whatever the provider, connect only your own accounts and keep the API to yourself."],
+    ["Will my account get banned?", "Three things carry the real risk: connecting a Claude subscription; using your main Google account for Antigravity (Google can cut that sign-in off for \"violating the terms of service\", and it doesn't come back); and sharing the API with other people. Avoid those three and normal personal use is fine. Requests always leave from your one server, so the account sees the same address every time."],
+    ["I don't have a server yet. Can I still use it?", "No. Do the [XXD VPS Guide](https://vps.xiaoxiaodong.ai) first. It installs CLIProxyAPI along the way, and then you start here at step 1."],
+  ]},
+  { id: "use", title: "Using it", items: [
+    ["Why is my model list empty?", "A new server has no accounts, and `/v1/models` lists only the models of accounts you've added, so it starts empty. Add one in step 2 and the list fills. Still empty after that? Open **Auth Files** in the management center and check whether the account has expired; if so, sign in again."],
+    ["Which model should I pick?", "Start with what's in your list. With a ChatGPT account, `gpt-6-luna` is a fine first choice: both the free plan and Plus have it. In Codex, keep its default. To compare, ask Cherry Studio the same question with a few models and keep the one you like. The \"Supported models\" page shows what each account offers."],
+    ["Can it make images?", "Yes. A ChatGPT account comes with 8 image models (`gpt-image-…`, such as `gpt-image-2`), and it's what the author uses for images. They are on the free plan's list too; how much a free account can make is up to OpenAI. A Grok account has `grok-imagine-image`. Gemini's image models return images inside a chat, not through the image endpoint. Only Grok makes video."],
+    ["Can my family use it too?", "Keep the API to yourself. If you give family your API key, they spend your single account's quota and it runs out fast; several people on one account may also break the AI service's terms. Family members who want AI should use their own accounts in their own apps."],
+    ["Can I add more than one account?", "Yes, as long as they're all yours. With several accounts from the same provider, the program takes turns by default. When one runs out of quota, adding another of your own helps."],
+    ["Does it work from mainland China?", "Yes. Requests leave from your overseas server, and the account always sees the same address."],
+    ["Can it do voice chat, speech-to-text, or a knowledge base?", "Mostly no. There's no endpoint for speech-to-text or for the embeddings a knowledge base needs. Text-to-speech works only with a Grok account, and realtime voice only with a ChatGPT account. The full list is under \"What no account can do\" on the Supported models page."],
+    ["How do I see how much I've used?", "For signed-in accounts such as ChatGPT, **Quota Management** in the management center shows what's left and when it resets. For pay-as-you-go keys (DeepSeek, the OpenAI API and the like), check spending on the provider's site. CLIProxyAPI dropped its usage dashboard in v6.10.0."],
+  ]},
+  { id: "trouble", title: "When something breaks", items: [
+    ["After authorizing I land on a localhost page that won't load. Did it fail?", "No, that's expected. Leave the page open, copy the **full URL** from the address bar, paste it into **Callback URL** in the management center and click **Submit Callback URL**. Do it within 5 minutes."],
+    ["My tool says 401, 429 or \"model not found\"?", "A 401 usually means a wrong key, or the management login key used in place of the API key. A 429 means that account's own quota is used up: wait for it to reset, or add another account of your own. \"Model not found\" means the name isn't on your server's list: a typo, your plan doesn't include it, a missing `copilot/` prefix, or the account isn't added yet. The how-to \"Read common errors\" has the details."],
+    ["The official docs mention Qwen and Gemini web. Why can't I find them?", "The current version has neither, and those doc pages are out of date. For Gemini, use a Gemini API key. If Qwen gives you an OpenAI-compatible key, add it as another provider's API key."],
+    ["Should I use the one-click \"sponsor relays\" in the management center?", "Ignore them. They're ads, not CLIProxyAPI features."],
+  ]},
+];

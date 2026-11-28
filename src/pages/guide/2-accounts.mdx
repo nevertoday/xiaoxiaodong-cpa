@@ -1,0 +1,127 @@
+---
+layout: ../../layouts/Guide.astro
+step: 2
+need: 你自己的 AI 账号（ChatGPT 免费版也行）
+description: 把你自己的 AI 账号加进 CLIProxyAPI：用账号登录，或者粘贴 API Key。大多数人加一个 ChatGPT 就够了。
+---
+import Callout from "../../components/Callout.astro";
+import Term from "../../components/Term.astro";
+import Checkpoint from "../../components/Checkpoint.astro";
+import Q from "../../components/Q.astro";
+import { ACCOUNTS, VERDICTS } from "../../data/accounts.js";
+import { modelsHref } from "../../data/nav.js";
+
+export const off = (a) => a.verdict === "dont" || a.verdict === "no";
+export const List = ({ pick }) => (
+  <ul>
+    {ACCOUNTS.filter(pick).map((a) => (
+      <li>
+        <a href={`${modelsHref()}#a-${a.id}`}>{a.name.zh}</a>{" "}
+        <span class="xxd-badge" data-tone={VERDICTS[a.verdict].tone} data-variant={a.verdict === "best" ? "solid" : undefined}>{VERDICTS[a.verdict].zh}</span>
+        {"："}{a.have.zh}
+      </li>
+    ))}
+  </ul>
+);
+
+## 这一步做什么
+
+刚装好的服务器里一个账号都没有，工具连上来也没有模型可用。这一步把你自己的账号加进去。
+
+**大多数人只要做第一节：加一个 ChatGPT 账号，5 分钟。** 手上还有别的账号，再看后面。
+
+## 先加 ChatGPT（推荐）
+
+ChatGPT 账号是最省心的一个，免费版也能接。作者自己主要用它，尤其是做图。
+
+1. 管理中心左边点「OAuth 登录」，找到「Codex OAuth」，点「开始 Codex 登录」。
+2. 点「打开链接」，在新页面登录你的 ChatGPT 账号，同意授权。
+3. 授权完，浏览器会跳到一个 `http://localhost:1455/auth/callback?…` 的网址，显示打不开。**这是正常的，别关。**
+4. 把地址栏里的**完整网址**复制下来，回到管理中心，贴进「回调 URL」，点「提交回调 URL」。要在 5 分钟内贴回去。
+5. 看到「认证成功」就好了。
+
+<Callout type="ok">
+左边点「认证文件」，多了一项 Codex 的账号。点它的「模型」，能看到这个账号能用的模型。
+</Callout>
+
+你的订阅等级决定能用哪些模型：免费版只有几个，Plus、Team、Pro 多出最新的大模型；每个等级的列表里都另外带 8 个出图模型（`gpt-image-…`），免费版能不能真的出图、能出多少，由 OpenAI 按你的账号决定。每个等级的完整清单见 [ChatGPT 账号那一节](/models/#a-codex)。
+
+带截图的详细步骤见 [加 ChatGPT（Codex）账号](/howto/add-codex/)。跳到 localhost 那一步不明白的，见 [授权后跳到打不开的 localhost 页面](/howto/localhost-page/)。
+
+## 手上还有别的账号
+
+按你手上有的，找到对应的接法。点名字，能看到那一家能用哪些<Term k="模型" />、坑在哪、出处在哪。
+
+### 登录后把网址贴回来
+
+<List pick={(a) => a.how === "paste" && !off(a)} />
+
+步骤和上面加 ChatGPT 一样，在「OAuth 登录」里找到那一家。两点不同：Grok 的授权页有时只显示一串 code，直接把这串 code 贴回去也行；Antigravity **别用你的主力 Google 账号**。
+
+### 登录后输验证码
+
+<List pick={(a) => a.how === "code"} />
+
+1. 在「OAuth 登录」里找到那一家，点登录按钮。Kimi 分国内站和国际站两个按钮，选你注册账号的那个站。
+2. 管理中心会显示一串「设备码」。点「打开链接」，登录，输入这串设备码。
+3. 不用贴网址回来。管理中心显示「认证成功」就好了。
+
+GitHub Copilot 的模型名前面**一定要加 `copilot/`**，比如 `copilot/claude-opus-5`，不加就找不到。
+
+### 粘贴 API Key
+
+<List pick={(a) => a.how === "key" && !off(a)} />
+
+1. 左边点「AI 提供商」，添加一个提供商，选对应的那一家。OpenAI 官方的 API Key 填在「Codex」那一栏。
+2. 粘贴 Key，保存。
+
+Gemini 的详细步骤见 [加 Google（Gemini）账号](/howto/add-gemini/)。
+
+### 填地址和 Key（OpenAI 兼容）
+
+<List pick={(a) => a.how === "compat"} />
+
+在「AI 提供商」里选「<Term k="OpenAI 兼容" />」，填那一家的地址、Key 和要用的模型。详细步骤和几家常用的地址见 [填别家的 API Key](/howto/add-api-key/)。
+
+<Callout type="warn">
+管理中心里能一键添加的几家「赞助商中转」是广告，不是 CLIProxyAPI 的功能。不用管它们。
+</Callout>
+
+### 要先在服务器上装插件
+
+<List pick={(a) => a.how === "plugin"} />
+
+当前版本不再内置，要先在服务器上装官方插件。插件能不能配当前版本用，作者没有核实。出差的人用不着它。
+
+### 别接、接不了
+
+<List pick={off} />
+
+<Callout type="no" title="别把 Claude 订阅账号接进来">
+Anthropic 的政策不允许把 Claude 订阅账号（Pro、Max）接进这类工具。管理中心里有「Anthropic OAuth」这个入口，也别点。用 Claude Code 这个**工具**连你的接口，背后用 ChatGPT 账号，不受影响，见第 4 步。
+</Callout>
+
+## 能加好几个账号吗
+
+能，只加你自己的。同一家加了几个账号，程序默认轮流用。一个号的<Term k="额度" />用完了，再加一个你自己的号就行。别把家人、朋友的账号放进来，也别把接口分给别人用。
+
+## 卡住了？
+
+<Q q="授权后跳到一个打不开的 localhost 页面？">
+正常。把地址栏里的完整网址复制回管理中心的「回调 URL」，点「提交回调 URL」。详细见 [这一篇](/howto/localhost-page/)。
+</Q>
+<Q q="贴回去提示失败？">
+三种常见原因：超过了 5 分钟；网址没复制全，要从 `http` 开头一直到最后；用的是上一次登录的旧网址。重新点「开始 Codex 登录」，用这一次的新网址。
+</Q>
+<Q q="授权页打不开，或者一直转圈？">
+授权页是那一家自己的网站，在你的浏览器里打开。确认你现在的网络能打开 chatgpt.com（或者那一家的网站）。
+</Q>
+<Q q="「认证文件」里有了，但模型是空的？">
+等一会儿再刷新，服务器加载要一点时间。还是空的，删掉这一项，重新登录一次。
+</Q>
+
+<Checkpoint id="accounts" items={[
+  "我加了至少一个自己的 AI 账号",
+  "「认证文件」或「AI 提供商」里能看到它",
+  "我没有接 Claude 订阅账号",
+]} />

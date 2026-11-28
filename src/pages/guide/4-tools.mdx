@@ -1,0 +1,73 @@
+---
+layout: ../../layouts/Guide.astro
+step: 4
+need: API 地址、API Key 和一个模型名；你想用的 AI 工具
+description: 把你的接口填进 Cherry Studio、Codex、Claude Code 或者你自己写的程序。大多数工具只要填三样。
+---
+import Callout from "../../components/Callout.astro";
+import Term from "../../components/Term.astro";
+import Checkpoint from "../../components/Checkpoint.astro";
+import Q from "../../components/Q.astro";
+
+## 这一步做什么
+
+把你的接口填进你想用的 AI 工具。大多数工具只要填三样，填完发一句话试试。
+
+## 通用填法
+
+| 工具里叫什么 | 填什么 |
+|---|---|
+| API 地址、<Term k="Base URL" />、Endpoint | 登录信息文件里的「API 地址（Base URL）」：`https://你的IP:8318/v1` |
+| <Term k="API Key" />、密钥 | 登录信息文件里的「API Key」 |
+| 模型、Model | 第 3 步清单里的名字，比如 `gpt-6-luna` |
+
+工具让你选服务商类型时，选「OpenAI」或者「<Term k="OpenAI 兼容" />」。
+
+<Callout type="tip">
+官方文档里的例子写的是 `http://127.0.0.1:8317`。那是程序在服务器本机的地址，你的电脑上用不了。照着官方文档填的时候，换成 `https://你的IP:8318`。
+</Callout>
+
+## 一个地址，三种格式
+
+你的服务器同时会说三种格式。工具说哪种，就填哪种的地址：
+
+| 格式 | 地址 | 谁用 |
+|---|---|---|
+| OpenAI | `https://你的IP:8318/v1` | 大多数工具：Cherry Studio、Codex、你自己写的程序 |
+| Claude（Anthropic） | `https://你的IP:8318`，**不带** `/v1` | Claude Code |
+| Gemini | `https://你的IP:8318`，接口在 `/v1beta/…` 下面 | 只认 Gemini 格式的工具 |
+
+格式和账号不用对上，程序会替你翻译。比如 Claude Code 说的是 Claude 的格式，背后可以是你的 ChatGPT 账号。
+
+## 选一个工具接上
+
+- **[Cherry Studio](/howto/cherry-studio/)**：电脑上的聊天工具，填三个空就能用。第一次用，从它开始。
+- **[Codex 命令行](/howto/codex-cli/)**：你按 VPS 教程装好的那个 Codex。它已经用 ChatGPT 登录了，只有想用别的账号的模型时才要改。
+- **[Claude Code](/howto/claude-code/)**：Anthropic 的写代码工具。用这个工具连你的接口没问题，背后用 ChatGPT 账号也行。
+- **[自己写的程序](/howto/own-code/)**：Python、JavaScript 用 OpenAI 的官方库，改两行就能用，还能出图。
+
+Factory Droid、OpenCode、Grok Build、PI agent 这几个工具，[CLIProxyAPI 官方文档](https://help.router-for.me/) 里有填法。地址记得换成 `https://你的IP:8318`。
+
+<Callout type="no">
+API Key 别写进会上传到 GitHub 的代码或配置里。放在环境变量里，或者只存在你自己电脑上的配置文件里。
+</Callout>
+
+## 卡住了？
+
+<Q q="工具里点检查，连不上？">
+先回第 3 步，在浏览器里确认能列出模型。能列出来，再看工具里的地址：有的工具要带 `/v1`，有的不能带，两种都试一下。
+</Q>
+<Q q="工具报 401？">
+API Key 填错了，或者填成了管理中心登录 Key。
+</Q>
+<Q q="工具里的模型列表是空的？">
+你的服务器上还没有账号，回第 2 步。加了账号之后，工具里要点一下「刷新」或「获取模型列表」。
+</Q>
+<Q q="想用的模型在工具里找不到？">
+你的服务器上没有这个模型。看 [支持哪些模型](/models/)，找能提供它的账号。
+</Q>
+
+<Checkpoint id="tools" items={[
+  "我在至少一个工具里填好了地址、API Key 和模型",
+  "我在这个工具里发了一句话，收到了回答",
+]} />

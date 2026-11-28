@@ -1,0 +1,23 @@
+{
+  "name": "xxd-cpa-site",
+  "private": true,
+  "license": "MIT",
+  "description": "小小东 CLIProxyAPI 教程站：把 CLIProxyAPI 讲给第一次接触的人，说清哪些模型能用、哪些不能用。界面用 xxd-ui-kit，骨架沿用小小东 VPS 教程站。",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4430",
+    "build": "astro build && node scripts/search-sections.mjs && node scripts/base-links.mjs",
+    "preview": "astro preview --port 4430",
+    "models": "node scripts/models.mjs",
+    "check-sources": "node scripts/check-sources.mjs",
+    "sync-xxd": "node scripts/sync-xxd.mjs",
+    "release": "node scripts/models.mjs && node scripts/check-sources.mjs && npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "7.0.3",
+    "astro": "7.2.8"
+  },
+  "devDependencies": {
+    "wrangler": "4.127.1"
+  }
+}

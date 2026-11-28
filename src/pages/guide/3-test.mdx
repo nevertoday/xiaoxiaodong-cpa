@@ -1,0 +1,103 @@
+---
+layout: ../../layouts/Guide.astro
+step: 3
+need: API 地址和 API Key；浏览器，想发一句话的话再加终端或 PowerShell
+description: 在浏览器里列出你服务器上的模型，再发一句话，确认接口能用。
+---
+import Callout from "../../components/Callout.astro";
+import Term from "../../components/Term.astro";
+import Checkpoint from "../../components/Checkpoint.astro";
+import Q from "../../components/Q.astro";
+import Copy from "../../components/Copy.astro";
+import Tabs from "../../components/Tabs.astro";
+
+export const CHAT_MAC = `curl -s https://你的IP:8318/v1/chat/completions \\
+  -H "Authorization: Bearer 你的API Key" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model":"gpt-6-luna","messages":[{"role":"user","content":"你好，用一句话介绍你自己"}]}'`;
+
+## 这一步做什么
+
+接工具之前，先确认两件事：你的服务器能列出模型；发一句话能收到回答。这一步用的是登录信息文件里的「API Key」，不是管理中心登录 Key。
+
+## 1. 在浏览器里列出模型
+
+把下面这个网址里的 `你的IP` 和 `你的API Key` 换成你自己的，粘贴到浏览器地址栏，回车：
+
+<Copy id="models-url" title="在浏览器地址栏打开" code={`https://你的IP:8318/v1/models?key=你的API Key`} />
+
+<Callout type="ok">
+一段文字，里面有 `"id":"gpt-6-luna"` 这样的条目。每个 `id` 后面就是一个你能用的<Term k="模型" />名。挑一个记下来，后面要用。
+</Callout>
+
+<Callout type="warn">
+这个网址里带着你的 API Key，别发给别人，也别截图。用的是公用电脑的话，跳过这个办法，到管理中心「认证文件」里点账号的「模型」看清单。
+</Callout>
+
+看到的不是模型名？
+
+- **只有 `"data":[]`**：列表是空的。服务器只列你加了的账号的模型，回 [第 2 步](/guide/2-accounts/) 加一个。
+- **`Invalid API key` 或 `Missing API key`**：Key 不对。重新复制登录信息文件里「API Key」那一行，别用管理中心登录 Key。
+
+这份清单就是你能用的全部模型。网上看到的、文档里写的，不在这份清单里就用不了。每一家可能有哪些，见 [支持哪些模型](/models/)。
+
+## 2. 发一句话
+
+打开终端（Mac）或 PowerShell（Windows），把下面这段里的 `你的IP` 和 `你的API Key` 换成你自己的，整段粘贴进去，回车。
+
+`gpt-6-luna` 是 ChatGPT 账号每个等级都有的模型。你加的不是 ChatGPT，就换成上面清单里的任何一个名字。
+
+<Tabs id="os" items={[["mac", "Mac"], ["win", "Windows"]]}>
+<div slot="mac">
+
+<Copy id="chat-mac" lang="bash" title="发一句话（Mac 终端）" code={CHAT_MAC} />
+
+会返回一段 JSON，回答在 `"content"` 后面的引号里。
+
+</div>
+<div slot="win">
+
+<Copy id="chat-win" lang="powershell" title="发一句话（Windows PowerShell）" code={`$key = "你的API Key"
+$body = '{"model":"gpt-6-luna","messages":[{"role":"user","content":"你好，用一句话介绍你自己"}]}'
+$r = Invoke-RestMethod -Method Post -Uri "https://你的IP:8318/v1/chat/completions" -Headers @{ Authorization = "Bearer $key" } -ContentType "application/json; charset=utf-8" -Body ([Text.Encoding]::UTF8.GetBytes($body))
+$r.choices[0].message.content`} />
+
+最后一行会直接打出模型的回答。
+
+</div>
+</Tabs>
+
+<Callout type="ok">
+看到模型的回答，接口就通了。
+</Callout>
+
+不想碰命令的话，这一部分可以跳过。第 4 步在 Cherry Studio 里点「检查」，测的是同一件事。
+
+## 看到报错
+
+| 报错里有 | 意思 | 怎么办 |
+|---|---|---|
+| `401`、`Invalid API key` | Key 不对 | 重新复制「API Key」，别用管理中心登录 Key |
+| `429` | 那个账号的<Term k="额度" />用完了 | 等它恢复，或者换一个账号的模型 |
+| `unknown provider for model`、`model_not_found` | 这个名字不在你的清单里 | 换成第 1 部分清单里的名字，一字不差 |
+| 超时、连不上 | 网络不通 | 同 [第 1 步](/guide/1-login/) 的「页面打不开」 |
+
+更多报错见 [看懂常见报错](/howto/errors/)。
+
+## 卡住了？
+
+<Q q="清单里的模型比「支持哪些模型」那一页上写的少？">
+正常。那一页写的是每一家最多能有哪些，你的清单只列你加了的账号、你的订阅等级里有的。以你自己的清单为准。
+</Q>
+<Q q="Windows 上提示「无法识别 curl」或者参数错误？">
+PowerShell 里请用上面「Windows」那一栏的写法，不要用 Mac 那一栏的 `curl`。
+</Q>
+<Q q="Mac 上粘贴后停在 quote> 或 dquote> 后面不动？">
+引号没配对，多半是换 Key 的时候删掉了一个引号。按 `Control + C` 退出，重新复制整段再改。
+</Q>
+
+<Checkpoint id="test" items={[
+  "浏览器里能列出模型，列表不是空的",
+  "我发了一句话，收到了回答（或者打算第 4 步在 Cherry Studio 里测）",
+  "我记下了一个要用的模型名",
+]} />

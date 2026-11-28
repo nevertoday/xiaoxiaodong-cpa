@@ -1,0 +1,56 @@
+---
+layout: ../../layouts/HowTo.astro
+slug: cherry-studio
+time: 5 分钟
+for: 想在电脑上用聊天工具的人
+step: 4
+description: 在 Cherry Studio 里添加一个服务商，填上你服务器的地址和 API Key，拉取模型，开始聊天。
+---
+import Callout from "../../components/Callout.astro";
+import Term from "../../components/Term.astro";
+import Q from "../../components/Q.astro";
+
+Cherry Studio 是一个免费的电脑聊天工具，Windows 和 Mac 都有。填好你服务器的地址和 Key，你加的所有账号的模型都能在里面切换着用。第一次接工具，从它开始最简单。
+
+## 要准备的
+
+- 登录信息文件里的「API Key」；
+- 你的服务器 IP；
+- 电脑上装好 Cherry Studio，从它的官网 [cherry-ai.com](https://www.cherry-ai.com/) 下载。
+
+## 步骤
+
+1. 打开 Cherry Studio 的「设置」，进「模型服务」，点「添加」，新建一个服务商。
+2. **名称**随便起，比如 `CLIProxyAPI`；**提供商类型**选「OpenAI」。
+3. **API 密钥**：粘贴登录信息文件里的「API Key」。
+4. **API 地址**：填 `https://你的IP:8318`。Cherry Studio 会自己补上 `/v1`。连不上的话，改成完整的 `https://你的IP:8318/v1` 再试。
+5. 点「管理」或「获取模型列表」，把要用的模型加进来，比如 `gpt-6-luna`。
+6. 点 API 密钥旁边的「检查」，选一个模型，测一下。
+7. 打开这个服务商的开关，回到聊天页面，在顶部选一个 CLIProxyAPI 下面的模型，开始问。
+
+<Callout type="ok">
+「检查」显示连接成功，聊天里发一句话能收到回答。
+</Callout>
+
+<Callout type="tip">
+Cherry Studio 的界面会随版本变。找「模型服务」「添加服务商」「API 地址」这几个词就对了。
+</Callout>
+
+## 换模型
+
+模型清单就是你服务器上的清单。加了新账号以后，回到「管理」里再拉一次，新模型就出来了。同一个问题换几个模型问，挑一个你顺手的。
+
+## 卡住了？
+
+<Q q="「检查」失败？">
+先在浏览器里打开 `https://你的IP:8318/v1/models?key=你的API Key`，能列出模型，说明服务器没问题。再看 Cherry Studio 里的地址，带 `/v1` 和不带 `/v1` 两种都试一下。
+</Q>
+<Q q="提示 401？">
+API 密钥填错了，或者填成了管理中心登录 Key。
+</Q>
+<Q q="「获取模型列表」是空的？">
+你的服务器上还没有账号。回 [主线第 2 步](/guide/2-accounts/) 加一个。
+</Q>
+<Q q="聊着聊着报 429？">
+那个账号的额度用完了。换一个别的账号的模型，或者等它恢复。管理中心「额度管理」能看到什么时候恢复。
+</Q>

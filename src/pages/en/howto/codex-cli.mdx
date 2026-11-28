@@ -1,0 +1,98 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: codex-cli
+time: 5 minutes
+for: Anyone who already has Codex and wants models from their other accounts
+step: 4
+description: Edit Codex's config.toml so it goes through CLIProxyAPI on your server and can use your other accounts' models. First, check whether you need to.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Tabs from "../../../components/Tabs.astro";
+
+## Do you need this?
+
+The Codex you installed in the VPS guide is already signed in to ChatGPT and works as is. **With a single ChatGPT account, leave it alone.**
+
+Routing Codex through your server is worth it in two cases:
+
+- you want models from other accounts you added, such as Kimi, Grok or DeepSeek, inside Codex;
+- you added several ChatGPT accounts of your own and want them to take turns.
+
+## Edit the config file
+
+Where it lives:
+
+- Mac: `~/.codex/config.toml`
+- Windows: `C:\Users\your-user-name\.codex\config.toml`
+
+Create it if it doesn't exist. Open it in a text editor, add the block below, and replace `YOUR-IP` and `YOUR-API-KEY` with your own:
+
+<Copy id="codex-cfg" lang="toml" title="~/.codex/config.toml" code={`model = "gpt-6-luna"
+model_provider = "cliproxyapi"
+
+[model_providers.cliproxyapi]
+name = "OpenAI"
+base_url = "https://YOUR-IP:8318/v1"
+wire_api = "responses"
+requires_openai_auth = true
+http_headers = { "X-Api-Key" = "YOUR-API-KEY" }`} />
+
+Three things to watch:
+
+- **The first two lines go at the very top**, before any section that starts with `[…]`. If the file already has a `model = …` line, change that one instead of adding another; Codex refuses a file with the key twice.
+- **Set `model` to a name from your list.** The official docs' sample, `gpt-5.6-sol`, isn't on the free ChatGPT plan.
+- **Codex stays signed in to ChatGPT** (a free account is fine), and your server's API key goes on the `X-Api-Key` line. This file stays on your computer; don't upload it to GitHub.
+
+Then run `codex` in your terminal and ask it something.
+
+## Going back to plain ChatGPT
+
+Delete the `model_provider = "cliproxyapi"` line and Codex is back to how it was.
+
+## Keeping the key out of the file
+
+Codex can read the key from an environment variable instead. Use this block in place of the one above:
+
+<Copy id="codex-env" lang="toml" title="~/.codex/config.toml" code={`model = "gpt-6-luna"
+model_provider = "cliproxyapi"
+
+[model_providers.cliproxyapi]
+name = "CLIProxyAPI"
+base_url = "https://YOUR-IP:8318/v1"
+wire_api = "responses"
+env_key = "CPA_API_KEY"`} />
+
+Then set the key in the same terminal each time before starting Codex:
+
+<Tabs id="os" label="Pick your system" items={[["mac", "Mac"], ["win", "Windows"]]}>
+<div slot="mac">
+
+<Copy id="codex-env-mac" lang="bash" title="Mac Terminal" code={`export CPA_API_KEY="YOUR-API-KEY"
+codex`} />
+
+</div>
+<div slot="win">
+
+<Copy id="codex-env-win" lang="powershell" title="Windows PowerShell" code={`$env:CPA_API_KEY = "YOUR-API-KEY"
+codex`} />
+
+</div>
+</Tabs>
+
+## Stuck?
+
+<Q q="Codex complains about the config file when it starts?">
+Most likely `model` appears twice, or the first two lines ended up under a `[…]` section. Open the file and check.
+</Q>
+<Q q="It says 401?">
+The key on the `X-Api-Key` line is wrong, or it's the management login key. With the environment-variable version, check you didn't open a new terminal where the key isn't set.
+</Q>
+<Q q="It says the model doesn't exist?">
+The `model` name isn't on your server's list. Open `https://YOUR-IP:8318/v1/models?key=YOUR-API-KEY` and pick one from there.
+</Q>
+<Q q="Codex asks me to sign in?">
+The first version needs Codex signed in to ChatGPT. Run `codex login` once, or switch to the environment-variable version.
+</Q>

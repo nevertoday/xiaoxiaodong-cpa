@@ -1,0 +1,72 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: errors
+time: Whenever needed
+for: Anyone whose tool shows an error they don't understand
+step: 3
+description: What 401, 429, model not found, expired accounts, image 400s and management center sign-in errors mean, and what to do about each.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+
+## First, who raised the error?
+
+A message travels from your tool to your server, and from your server to the AI provider. An error can come from any point on that path. Each section below says where it comes from and what to do.
+
+One thing first: open `https://YOUR-IP:8318/v1/models?key=YOUR-API-KEY` in your browser. If it lists models, your server and key are fine, and the problem is in the tool's settings or at the provider.
+
+## 401: wrong key
+
+The error says `401`, `Invalid API key` or `Missing API key`. **Your server** turned the request away:
+
+- the key was copied with a space or line break around it;
+- the management login key was used instead of the API key;
+- the tool's key field is empty, or the environment variable isn't set.
+
+Copy the "API key" line from your login-info file again, the one starting with `sk-`.
+
+## 429: quota used up
+
+The error says `429`, often with words like rate limit, quota or usage limit. **The provider** is saying your account's <Term k="额度" text="quota" /> is used up, or you're asking too fast.
+
+- ChatGPT accounts: **Quota Management** in the management center shows when the 5-hour and weekly limits reset. Wait for that.
+- In a hurry? Use a model from another account, or add another account of your own.
+- CLIProxyAPI can't create quota. It always spends your own account's.
+
+## Model not found
+
+The error says `unknown provider for model` or `model_not_found`. **Your server** is saying that name isn't on your list. The usual reasons:
+
+- a typo: case, dots and dashes must all match;
+- your plan doesn't include it; the free ChatGPT plan, for example, has no `gpt-5.6-sol`;
+- a missing prefix: GitHub Copilot models need `copilot/`, Devin models need `devin/`;
+- the account that provides it hasn't been added, or has expired.
+
+Open the `/v1/models` address above and copy the name from the list.
+
+## Account invalid or expired
+
+Every tool suddenly fails, and **Auth Files** in the management center shows the account as invalid or expired. An <Term k="OAuth" /> pass expires, and the provider can revoke it. Sign in again under **OAuth Login**.
+
+Antigravity shows `TOS_VIOLATION`: Google has cut off that sign-in and the program disables it for good. It won't come back; delete the entry.
+
+## 400 when making images
+
+The image endpoint (`/v1/images/generations`) accepts only these: a ChatGPT account's `gpt-image-…`, Grok's `grok-imagine-image…`, and compatible models where you ticked **Allow image endpoints**.
+
+Gemini's image models don't use this endpoint; they return images inside a chat.
+
+## Can't sign in to the management center
+
+- "Management key is missing or invalid": the management login key is wrong, or you pasted the API key.
+- Access denied, or IP temporarily banned: five wrong keys in a row block your IP for 30 minutes. Wait half an hour and try again.
+
+## Can't connect, or it times out
+
+- The address must start with `https://` and use port `8318`;
+- your current network has to reach the server; if the line from the VPS guide works, this usually does too;
+- the sign-in page won't load: that's the provider's own site, such as chatgpt.com, so check your network can open it.
+
+<Callout type="tip" title="Still stuck">
+Copy the exact error text (with the key blurred out), note which step you were on, and send it through the feedback link at the bottom of this page.
+</Callout>

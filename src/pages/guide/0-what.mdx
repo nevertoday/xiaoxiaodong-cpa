@@ -1,0 +1,87 @@
+---
+layout: ../../layouts/Guide.astro
+step: 0
+need: 什么都不用，读一遍
+description: CLIProxyAPI 是什么、能帮你做什么、不能做什么、要准备什么。读完再决定要不要往下做。
+---
+import Callout from "../../components/Callout.astro";
+import Term from "../../components/Term.astro";
+import Checkpoint from "../../components/Checkpoint.astro";
+import Q from "../../components/Q.astro";
+
+## 这一步做什么
+
+读完这一页，你会知道 CLIProxyAPI 能帮你做什么、不能做什么、值不值得学。这一步不用动手。
+
+## 一句话说清
+
+<Term k="CLIProxyAPI" /> 是小小东 VPS 教程顺手装在你服务器上的一个程序。它把你自己的 AI 账号（比如 ChatGPT）变成一个<Term k="接口" />，也就是一个地址加一把 Key。别的 AI 工具填上这两样，就能用你的账号。
+
+打个比方：它是出差带的万能转换插头。你的 ChatGPT 账号本来只能插在 ChatGPT 自己的 App 上。插上这个转换插头，Cherry Studio、Codex、Claude Code、你自己写的小程序都能用它。
+
+## 它能帮你做什么
+
+- **一个账号，多个工具用。** 已经付费的 ChatGPT，在 Cherry Studio、Codex、Claude Code 里都能用，不用另外买 API。
+- **一个地址，好几家模型。** ChatGPT、Kimi、Grok、Gemini、DeepSeek 可以放在同一个地址后面。工具里只填一次，换<Term k="模型" />只改一个名字。
+- **做图。** ChatGPT 账号自带出图模型（`gpt-image-…`），作者主要拿它做图。免费版的列表里也有，能出多少由 OpenAI 按你的账号决定。
+- **在国内也能用。** 请求从你的海外服务器发出去，账号看到的一直是同一个地址。
+
+## 它不是什么
+
+<Callout type="warn" title="先把这四条看清楚">
+
+- **它不会凭空多出额度。** 用的永远是你账号自己的<Term k="额度" />和费用。免费版 ChatGPT 接进来，还是免费版那么多。
+- **只在 ChatGPT、Claude 自己的 App 里聊天，你用不着它。** App 本来就能用，不用绕一圈。
+- **它不是共享工具。** 只接你自己的账号，接口也只给你自己用。
+- **Claude 订阅别接。** Anthropic 的政策不允许把 Claude 订阅账号接进这类工具。
+
+</Callout>
+
+## 适不适合你
+
+**适合：**
+
+- 已经在付费用 ChatGPT（或者 Kimi、Grok），还想在别的工具里用；
+- 想用 Cherry Studio 这类聊天工具，或者 Codex、Claude Code 这类写代码的工具，又不想另外买 API；
+- 想用 AI 批量做图，或者写点自己的小程序。
+
+**不适合：**
+
+- 只在官方 App 里聊天；
+- 想把接口分给朋友、卖给别人；
+- 主要靠 Claude 订阅。
+
+## 能接哪些账号
+
+一句话：**有一个 ChatGPT 账号就够了，免费版也行。** 每一家能不能接、能用哪些模型、坑在哪，都在 [支持哪些模型](/models/) 那一页，每一条都附了出处。
+
+## 要准备什么
+
+| 东西 | 用来做什么 | 没有怎么办 |
+|---|---|---|
+| 登录信息文件 | 里面有管理中心的地址和两把 Key | 做完 [小小东 VPS 教程](https://vps.xiaoxiaodong.ai) 就有，在你电脑桌面上 |
+| 你自己的 AI 账号 | 接进来给工具用 | ChatGPT 免费版也行 |
+| 电脑上的浏览器 | 登录管理中心、加账号 | 必须有 |
+| 想用的 AI 工具 | 第 4 步接上 | 先不装也行，第 3 步就能确认通没通 |
+
+## 一共要多久
+
+第一次大约 20 分钟。不用敲命令也能做完，第 3 步有一条可选的命令，复制粘贴就行。
+
+## 卡住了？
+
+<Q q="我还没有服务器？">
+先做 [小小东 VPS 教程](https://vps.xiaoxiaodong.ai)。它会把 CLIProxyAPI 一起装好，做完再回来从第 1 步开始。
+</Q>
+<Q q="我只有免费版 ChatGPT，值得接吗？">
+能接。免费版有几个聊天模型，列表里也有出图模型，但能不能真的出图、能出多少，由 OpenAI 按你的账号决定。额度还是免费版的额度，用完了要等它恢复。
+</Q>
+<Q q="它会不会偷我的账号？">
+它是开源程序，代码在 [GitHub](https://github.com/router-for-me/CLIProxyAPI) 上谁都能看。装在你自己的服务器上，账号的授权也存在你的服务器上，Key 只有你有。
+</Q>
+
+<Checkpoint id="what" items={[
+  "我知道它用的是我自己账号的额度，不会多出来",
+  "我确认自己用得着它，不只是在官方 App 里聊天",
+  "我手上有登录信息文件和至少一个自己的 AI 账号",
+]} />

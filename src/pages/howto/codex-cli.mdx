@@ -1,0 +1,98 @@
+---
+layout: ../../layouts/HowTo.astro
+slug: codex-cli
+time: 5 分钟
+for: 已经装好 Codex、想在里面用别的账号模型的人
+step: 4
+description: 改 Codex 的 config.toml，让它走你服务器上的 CLIProxyAPI，用你加的其他账号的模型。先看你需不需要改。
+---
+import Callout from "../../components/Callout.astro";
+import Term from "../../components/Term.astro";
+import Q from "../../components/Q.astro";
+import Copy from "../../components/Copy.astro";
+import Tabs from "../../components/Tabs.astro";
+
+## 先看要不要改
+
+你按 VPS 教程装的 Codex 已经用 ChatGPT 登录了，直接就能用。**只有一个 ChatGPT 账号的话，不用改。**
+
+这两种情况才值得让 Codex 走你的服务器：
+
+- 想在 Codex 里用你加的其他账号的模型，比如 Kimi、Grok、DeepSeek；
+- 加了好几个你自己的 ChatGPT 账号，想让它们轮流用。
+
+## 改配置文件
+
+配置文件的位置：
+
+- Mac：`~/.codex/config.toml`
+- Windows：`C:\Users\你的用户名\.codex\config.toml`
+
+没有这个文件就新建一个。用文本编辑器打开，把下面这段加进去，把 `你的IP` 和 `你的API Key` 换成你自己的：
+
+<Copy id="codex-cfg" lang="toml" title="~/.codex/config.toml" code={`model = "gpt-6-luna"
+model_provider = "cliproxyapi"
+
+[model_providers.cliproxyapi]
+name = "OpenAI"
+base_url = "https://你的IP:8318/v1"
+wire_api = "responses"
+requires_openai_auth = true
+http_headers = { "X-Api-Key" = "你的API Key" }`} />
+
+三点要注意：
+
+- **开头那两行要放在文件最上面**，在任何 `[…]` 开头的段落前面。文件里原来就有 `model = …` 的话，改原来那一行，别再加一行，重复了 Codex 会报错。
+- **`model` 换成你清单里有的名字。** 官方文档示例里的 `gpt-5.6-sol`，ChatGPT 免费版就没有。
+- **Codex 本身还是用 ChatGPT 登录着**（免费账号也行），你服务器的 API Key 放在 `X-Api-Key` 那一行。这个文件只在你自己电脑上，别传到 GitHub。
+
+改完，在终端里运行 `codex`，问一句话试试。
+
+## 想换回直接用 ChatGPT
+
+删掉 `model_provider = "cliproxyapi"` 那一行，Codex 就回到原来的样子。
+
+## 不想把 Key 写进文件
+
+也可以让 Codex 从环境变量里读 Key。把上面那段换成这段：
+
+<Copy id="codex-env" lang="toml" title="~/.codex/config.toml" code={`model = "gpt-6-luna"
+model_provider = "cliproxyapi"
+
+[model_providers.cliproxyapi]
+name = "CLIProxyAPI"
+base_url = "https://你的IP:8318/v1"
+wire_api = "responses"
+env_key = "CPA_API_KEY"`} />
+
+然后每次启动 Codex 之前，在同一个终端里先设好 Key：
+
+<Tabs id="os" items={[["mac", "Mac"], ["win", "Windows"]]}>
+<div slot="mac">
+
+<Copy id="codex-env-mac" lang="bash" title="Mac 终端" code={`export CPA_API_KEY="你的API Key"
+codex`} />
+
+</div>
+<div slot="win">
+
+<Copy id="codex-env-win" lang="powershell" title="Windows PowerShell" code={`$env:CPA_API_KEY = "你的API Key"
+codex`} />
+
+</div>
+</Tabs>
+
+## 卡住了？
+
+<Q q="启动时报配置文件的错？">
+多半是 `model` 写了两遍，或者开头那两行放到了某个 `[…]` 段落下面。打开文件检查一下。
+</Q>
+<Q q="报 401？">
+`X-Api-Key` 那一行的 Key 不对，或者填成了管理中心登录 Key。用环境变量那种写法的话，看看是不是换了一个新终端、Key 没设上。
+</Q>
+<Q q="报「模型不存在」？">
+`model` 写的名字不在你的服务器清单里。打开 `https://你的IP:8318/v1/models?key=你的API Key`，从里面挑一个。
+</Q>
+<Q q="Codex 让我登录？">
+第一种写法要求 Codex 用 ChatGPT 登录着。运行 `codex login` 登录一次，或者改用环境变量那种写法。
+</Q>

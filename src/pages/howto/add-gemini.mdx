@@ -1,0 +1,67 @@
+---
+layout: ../../layouts/HowTo.astro
+slug: add-gemini
+time: 5 分钟
+for: 有 Google 账号、想用 Gemini 的人
+step: 2
+description: 在 Google AI Studio 申请 Gemini API Key，填进 CLIProxyAPI。顺便说清 Google 的其他几条路为什么不推荐。
+---
+import Callout from "../../components/Callout.astro";
+import Term from "../../components/Term.astro";
+import Q from "../../components/Q.astro";
+import { ACCOUNTS, VERDICTS } from "../../data/accounts.js";
+import { modelsHref } from "../../data/nav.js";
+import { inline } from "../../lib/md.js";
+
+export const OTHERS = ["antigravity", "gemini-cli", "vertex", "aistudio", "gemini-web"].map((id) => ACCOUNTS.find((a) => a.id === id));
+
+Google 这边最稳的接法是 **Gemini API Key**：在 Google AI Studio 申请一把 Key，粘贴进管理中心。不用一直开着网页，也不会连累你的 Google 账号。
+
+## 1. 申请 Gemini API Key
+
+1. 打开 [Google AI Studio](https://aistudio.google.com/)，用你的 Google 账号登录。
+2. 找到「Get API key」，创建一把 Key，复制下来。
+
+界面以 Google 那边为准。哪些模型这把 Key 能调、有没有免费额度，由 Google 按你的 Key 决定，CLIProxyAPI 管不了。
+
+## 2. 填进管理中心
+
+1. 登录管理中心，左边点「AI 提供商」。
+2. 添加一个提供商，选「Gemini」。
+3. 在「API 密钥」里粘贴刚才那把 Key，保存。
+
+<Callout type="ok">
+在浏览器打开 `https://你的IP:8318/v1/models?key=你的API Key`，清单里多了 `gemini-…` 开头的模型，比如 `gemini-2.5-flash`。
+</Callout>
+
+清单里有，说明程序认识这个模型；能不能调通，还是看 Google 给你这把 Key 开了什么。
+
+## Gemini 出图要在聊天里
+
+Gemini 的出图模型（名字里带 `image`，比如 `gemini-3-pro-image-preview`）在聊天里把图片返回给你，**不能**走「出图接口」（`/v1/images/generations`）。想用出图接口，用 ChatGPT 账号的 `gpt-image-…`。
+
+## Google 的其他几条路
+
+管理中心里还有几条和 Google 有关的路，都不如 API Key 省心：
+
+<ul>
+  {OTHERS.map((a) => (
+    <li>
+      <a href={`${modelsHref()}#a-${a.id}`}>{a.name.zh}</a>{" "}
+      <span class="xxd-badge" data-tone={VERDICTS[a.verdict].tone}>{VERDICTS[a.verdict].zh}</span>
+      {"："}<span set:html={inline(a.note.zh)} />
+    </li>
+  ))}
+</ul>
+
+## 卡住了？
+
+<Q q="Google AI Studio 打不开？">
+它在国内打不开。确认你现在连着 VPS 教程配好的线路。
+</Q>
+<Q q="调用报 429？">
+这把 Key 的免费额度或者速率上限用完了。Google 怎么限，以 Google AI Studio 里显示的为准。等一会儿再试，或者在 Google 那边开通付费。
+</Q>
+<Q q="调用报错说没有权限，或者模型不可用？">
+你的 Key 不能调这个模型。换一个 `gemini-…` 试试，比如 `gemini-2.5-flash`。
+</Q>

@@ -1,0 +1,57 @@
+---
+layout: ../../layouts/HowTo.astro
+slug: localhost-page
+time: 2 分钟
+for: 用账号登录加 ChatGPT、Grok 等账号时卡在 localhost 页面的人
+step: 2
+description: 授权完浏览器跳到一个打不开的 localhost 网址，是正常的。把完整网址复制回管理中心就行。
+---
+import Callout from "../../components/Callout.astro";
+import Term from "../../components/Term.astro";
+import Q from "../../components/Q.astro";
+import { ACCOUNTS } from "../../data/accounts.js";
+import { modelsHref } from "../../data/nav.js";
+
+export const off = (a) => a.verdict === "dont" || a.verdict === "no";
+export const Names = ({ how }) => <>{ACCOUNTS.filter((a) => a.how === how && !off(a)).map((a, i) => <>{i > 0 && "、"}<a href={`${modelsHref()}#a-${a.id}`}>{a.name.zh}</a></>)}</>;
+
+## 这是正常的，没有失败
+
+用 <Term k="OAuth" /> 加账号时，那一家授权完会把浏览器送到一个 `http://localhost:…/callback?code=…&state=…` 的网址。`localhost` 的意思是「这台电脑自己」。程序装在你的服务器上，你电脑上没有程序在等这个网址，所以页面打不开。
+
+但这个网址本身就是你要的东西：里面的 `code` 是那一家给的授权码。把它交给你的服务器，登录就完成了。
+
+## 怎么做
+
+1. **别关这个页面，也别刷新。**
+2. 点一下浏览器地址栏，全选，复制。要从 `http` 开头一直到最后，一个字都不能少。
+3. 回到管理中心的「OAuth 登录」，在刚才那一家下面找到「回调 URL」，粘贴进去。
+4. 点「提交回调 URL」。
+5. 等它显示「认证成功」。
+
+<Callout type="warn">
+从点「开始登录」算起，要在 5 分钟内贴回去。超时了就重新点一次「开始登录」，用新的这一次的网址。
+</Callout>
+
+<Callout type="ok">
+「认证文件」里多了一项，就是刚加的账号。
+</Callout>
+
+不同的家，网址里的端口号不一样（ChatGPT 是 `1455`）。原样复制，什么都别改。
+
+## 哪几家要这样贴
+
+- **要贴网址：** <Names how="paste" />。Grok 的页面有时只显示一串 code，直接把这串 code 贴进去也行。
+- **不用贴：** <Names how="code" />。它们用验证码登录，在那一家的页面上输入管理中心显示的「设备码」就行。
+
+## 卡住了？
+
+<Q q="提示「请粘贴完整的回调 URL」？">
+网址没复制全。最常见的是只复制了前半截。点一下地址栏，全选再复制。
+</Q>
+<Q q="提示这个回调不属于当前登录？">
+贴的是上一次登录的旧网址。重新点「开始登录」，用新的这一次跳出来的网址。
+</Q>
+<Q q="地址栏里的网址变成了搜索页？">
+有的浏览器打不开网址时会跳去搜索。按浏览器的「后退」，回到那个 `localhost` 网址再复制；或者在浏览器的历史记录里找到它。
+</Q>

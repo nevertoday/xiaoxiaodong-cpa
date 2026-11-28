@@ -1,0 +1,67 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: add-gemini
+time: 5 minutes
+for: Anyone with a Google account who wants Gemini
+step: 2
+description: Get a Gemini API key from Google AI Studio and add it to CLIProxyAPI, plus why Google's other routes aren't recommended.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import { ACCOUNTS, VERDICTS } from "../../../data/accounts.js";
+import { modelsHref } from "../../../data/nav.js";
+import { inline } from "../../../lib/md.js";
+
+export const OTHERS = ["antigravity", "gemini-cli", "vertex", "aistudio", "gemini-web"].map((id) => ACCOUNTS.find((a) => a.id === id));
+
+The steadiest way to bring Google in is a **Gemini API key**: create one in Google AI Studio and paste it into the management center. No browser tab to keep open, and nothing that puts your Google account at risk.
+
+## 1. Get a Gemini API key
+
+1. Open [Google AI Studio](https://aistudio.google.com/) and sign in with your Google account.
+2. Find **Get API key**, create a key and copy it.
+
+Google's screens may look different by the time you read this. Which models the key may call, and whether it has a free allowance, is Google's decision for your key; CLIProxyAPI has no say.
+
+## 2. Add it to the management center
+
+1. Sign in to the management center and click **AI Providers** on the left.
+2. Add a provider and choose **Gemini**.
+3. Paste the key into **API key** and save.
+
+<Callout type="ok">
+Open `https://YOUR-IP:8318/v1/models?key=YOUR-API-KEY` in your browser: the list now has models starting with `gemini-…`, such as `gemini-2.5-flash`.
+</Callout>
+
+A model on the list means the program knows it. Whether a call goes through still depends on what Google enabled for your key.
+
+## Gemini images come back in a chat
+
+Gemini's image models (the ones with `image` in the name, such as `gemini-3-pro-image-preview`) return pictures inside a chat reply. They **don't** work through the image endpoint (`/v1/images/generations`). For that endpoint, use a ChatGPT account's `gpt-image-…` models.
+
+## Google's other routes
+
+The management center offers a few more Google-related routes. None is as hassle-free as an API key:
+
+<ul>
+  {OTHERS.map((a) => (
+    <li>
+      <a href={`${modelsHref("en")}#a-${a.id}`}>{a.name.en}</a>{" "}
+      <span class="xxd-badge" data-tone={VERDICTS[a.verdict].tone}>{VERDICTS[a.verdict].en}</span>
+      {": "}<span set:html={inline(a.note.en)} />
+    </li>
+  ))}
+</ul>
+
+## Stuck?
+
+<Q q="Google AI Studio won't load?">
+It's blocked in mainland China. Make sure you're connected through the line from the VPS guide.
+</Q>
+<Q q="Calls return 429?">
+The key's free allowance or rate limit is used up. Google AI Studio shows what your limits are. Wait a little and try again, or enable billing on Google's side.
+</Q>
+<Q q="Calls fail with a permission error, or say the model isn't available?">
+Your key can't call that model. Try another `gemini-…` model, such as `gemini-2.5-flash`.
+</Q>

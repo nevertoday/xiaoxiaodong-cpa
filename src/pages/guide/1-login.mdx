@@ -1,0 +1,75 @@
+---
+layout: ../../layouts/Guide.astro
+step: 1
+need: 登录信息文件；电脑上的浏览器
+description: 用登录信息文件里的地址和管理中心登录 Key，进 CLIProxyAPI 的管理中心，认识左边的菜单。
+---
+import Callout from "../../components/Callout.astro";
+import Term from "../../components/Term.astro";
+import Checkpoint from "../../components/Checkpoint.astro";
+import Q from "../../components/Q.astro";
+
+## 这一步做什么
+
+管理中心是 CLIProxyAPI 的后台网页。加账号、看账号状态、看额度，都在这里。这一步先登录进去，认认路。
+
+## 找到登录信息文件里的四样东西
+
+打开你电脑桌面上的登录信息文件，找到「CLIProxyAPI」那一节：
+
+| 文件里的项目 | 长什么样 | 用来做什么 |
+|---|---|---|
+| 管理中心 | `https://你的IP:8318/management.html` | 在浏览器里打开的后台 |
+| 管理中心登录 Key | 一长串字母和数字 | 登录后台。**这一步用它** |
+| API 地址（Base URL） | `https://你的IP:8318/v1` | 第 3、4 步填给工具，见 <Term k="Base URL" /> |
+| API Key | `sk-` 开头的一串 | 第 3、4 步填给工具，见 <Term k="API Key" /> |
+
+<Callout type="warn" title="两把 Key 别混">
+「管理中心登录 Key」只用来登录后台。「API Key」只给 AI 工具用。拿错了，后台进不去，工具也连不上。
+</Callout>
+
+## 登录
+
+1. 用浏览器打开「管理中心」那个地址。
+2. 在「管理密钥」一栏粘贴「管理中心登录 Key」，点「登录」。连接地址不用改，它会自动用当前的地址。
+3. 公用电脑上别勾「记住密码」。
+
+<Callout type="ok">
+进到仪表盘，左边有一列菜单。
+</Callout>
+
+## 认识左边的菜单
+
+下面是管理中心 v1.29.2 的菜单。菜单名可能随版本变，意思不会变。
+
+| 菜单 | 做什么 |
+|---|---|
+| 仪表盘 | 看服务的版本和状态 |
+| OAuth 登录 | 用账号登录的方式加账号：ChatGPT、Kimi、Grok 等。第 2 步主要在这里 |
+| 认证文件 | 登录进来的账号都在这里，能看状态，点「模型」能看这个账号能用哪些模型 |
+| AI 提供商 | 粘贴 API Key 的方式加账号：Gemini、DeepSeek、OpenRouter 等 |
+| 额度管理 | 看登录进来的账号还剩多少额度、什么时候恢复 |
+| 配置面板 | 程序的设置。看不懂的别改 |
+
+刚装好的服务器，「认证文件」里是空的，会显示「还没有凭证」。这是正常的，下一步就加。
+
+## 卡住了？
+
+<Q q="页面打不开？">
+确认地址是 `https://` 开头、端口是 `8318`、结尾是 `/management.html`。再确认你现在的网络能连上这台服务器：VPS 教程配好的线路能正常用，一般就没问题。
+</Q>
+<Q q="提示「认证失败，管理密钥缺失或无效」？">
+Key 复制错了，前后带了空格或换行；或者贴成了「API Key」。重新复制「管理中心登录 Key」那一行。
+</Q>
+<Q q="提示访问被拒绝、IP 被临时封禁？">
+连续输错 5 次 Key，你的 IP 会被拦 30 分钟。等半小时，再用正确的 Key 登录。
+</Q>
+<Q q="找不到登录信息文件？">
+用 `ssh 你的名字` 还能登录服务器的话，让 Codex 帮你重新导出一份登录信息文件。
+</Q>
+
+<Checkpoint id="login" items={[
+  "我在登录信息文件里找到了「CLIProxyAPI」那四样东西",
+  "我用管理中心登录 Key 进了管理中心，看到了左边的菜单",
+  "我知道 API Key 是另一把，留着第 3 步用",
+]} />

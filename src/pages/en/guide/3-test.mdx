@@ -1,0 +1,103 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 3
+need: Your API base URL and API key; a browser, plus Terminal or PowerShell if you want to send a message
+description: List your server's models in a browser, then send one message to confirm the API works.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Tabs from "../../../components/Tabs.astro";
+
+export const CHAT_MAC = `curl -s https://YOUR-IP:8318/v1/chat/completions \\
+  -H "Authorization: Bearer YOUR-API-KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model":"gpt-6-luna","messages":[{"role":"user","content":"Hi! Introduce yourself in one sentence."}]}'`;
+
+## What this step is
+
+Before connecting a tool, confirm two things: your server lists models, and a message gets an answer. You'll use the **API key** from your login-info file here, not the management login key.
+
+## 1. List the models in your browser
+
+Replace `YOUR-IP` and `YOUR-API-KEY` in this address with your own, paste it into the browser's address bar and press Enter:
+
+<Copy id="models-url" title="Open in your browser" code={`https://YOUR-IP:8318/v1/models?key=YOUR-API-KEY`} />
+
+<Callout type="ok">
+A page of text with entries like `"id":"gpt-6-luna"`. Each `id` is the name of a <Term k="模型" text="model" /> you can use. Note one down; you'll need it in a moment.
+</Callout>
+
+<Callout type="warn">
+This address contains your API key, so don't send it to anyone or screenshot it. On a shared computer, skip it and check the list under **Auth Files** in the management center instead (click an account's **Models** button).
+</Callout>
+
+Not seeing model names?
+
+- **Only `"data":[]`**: the list is empty. The server lists models only for accounts you've added, so go back to [step 2](/en/guide/2-accounts/) and add one.
+- **`Invalid API key` or `Missing API key`**: wrong key. Copy the "API key" line from your login-info file again; the management login key won't work here.
+
+This list is everything you can use. A model you read about elsewhere won't work unless it's on this list. What each provider may offer: [Supported models](/en/models/).
+
+## 2. Send one message
+
+Open Terminal (Mac) or PowerShell (Windows). Replace `YOUR-IP` and `YOUR-API-KEY` in the block below, paste the whole block and press Enter.
+
+`gpt-6-luna` is on every ChatGPT plan. If you didn't add a ChatGPT account, swap in any name from your list.
+
+<Tabs id="os" label="Pick your system" items={[["mac", "Mac"], ["win", "Windows"]]}>
+<div slot="mac">
+
+<Copy id="chat-mac" lang="bash" title="Send one message (Mac Terminal)" code={CHAT_MAC} />
+
+You get back some JSON; the answer is in the quotes after `"content"`.
+
+</div>
+<div slot="win">
+
+<Copy id="chat-win" lang="powershell" title="Send one message (Windows PowerShell)" code={`$key = "YOUR-API-KEY"
+$body = '{"model":"gpt-6-luna","messages":[{"role":"user","content":"Hi! Introduce yourself in one sentence."}]}'
+$r = Invoke-RestMethod -Method Post -Uri "https://YOUR-IP:8318/v1/chat/completions" -Headers @{ Authorization = "Bearer $key" } -ContentType "application/json; charset=utf-8" -Body ([Text.Encoding]::UTF8.GetBytes($body))
+$r.choices[0].message.content`} />
+
+The last line prints the model's answer.
+
+</div>
+</Tabs>
+
+<Callout type="ok">
+You see the model's answer. The API works.
+</Callout>
+
+Rather not touch commands? Skip this part. In step 4, the **Check** button in Cherry Studio tests the same thing.
+
+## If you get an error
+
+| The error mentions | Meaning | What to do |
+|---|---|---|
+| `401`, `Invalid API key` | Wrong key | Copy the API key again; the management login key won't work |
+| `429` | That account's <Term k="额度" text="quota" /> is used up | Wait for it to reset, or try a model from another account |
+| `unknown provider for model`, `model_not_found` | That name isn't on your list | Use a name from the list in part 1, spelled exactly |
+| Timeout, can't connect | Network problem | See "The page won't open?" in [step 1](/en/guide/1-login/) |
+
+More errors: [Read common errors](/en/howto/errors/).
+
+## Stuck?
+
+<Q q="My list has fewer models than the Supported models page?">
+That's normal. That page shows the most each provider can offer; your list shows only the accounts you added and what your plans include. Your own list is the one that counts.
+</Q>
+<Q q="Windows says curl isn't recognized, or complains about parameters?">
+In PowerShell, use the block under the "Windows" tab, not the Mac `curl` one.
+</Q>
+<Q q="On a Mac, it sits at quote> or dquote> after pasting?">
+A quote mark is unmatched, usually one deleted while swapping in the key. Press Control + C to get out, copy the whole block again and edit it.
+</Q>
+
+<Checkpoint id="test" items={[
+  "My browser lists models, and the list isn't empty",
+  "I sent a message and got an answer (or I'll test in Cherry Studio in step 4)",
+  "I noted down a model name to use",
+]} />

@@ -1,0 +1,127 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 2
+need: An AI account of your own (a free ChatGPT plan works)
+description: Add your own AI accounts to CLIProxyAPI, by signing in or by pasting an API key. For most people one ChatGPT account is enough.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Q from "../../../components/Q.astro";
+import { ACCOUNTS, VERDICTS } from "../../../data/accounts.js";
+import { modelsHref } from "../../../data/nav.js";
+
+export const off = (a) => a.verdict === "dont" || a.verdict === "no";
+export const List = ({ pick }) => (
+  <ul>
+    {ACCOUNTS.filter(pick).map((a) => (
+      <li>
+        <a href={`${modelsHref("en")}#a-${a.id}`}>{a.name.en}</a>{" "}
+        <span class="xxd-badge" data-tone={VERDICTS[a.verdict].tone} data-variant={a.verdict === "best" ? "solid" : undefined}>{VERDICTS[a.verdict].en}</span>
+        {": "}{a.have.en}
+      </li>
+    ))}
+  </ul>
+);
+
+## What this step is
+
+A new server has no accounts, so a tool that connects finds no models. In this step you add your own.
+
+**Most people only need the first section: add one ChatGPT account, about 5 minutes.** If you have other accounts too, read on.
+
+## Add ChatGPT first (recommended)
+
+A ChatGPT account is the easiest one, and the free plan works. It's the author's own main account, especially for images.
+
+1. In the management center, click **OAuth Login** on the left, find **Codex OAuth** and click **Start Codex Login**.
+2. Click **Open Link**, sign in to your ChatGPT account on the new page and approve.
+3. After approving, the browser jumps to an address like `http://localhost:1455/auth/callback?…` that won't load. **That's expected. Don't close it.**
+4. Copy the **full URL** from the address bar, go back to the management center, paste it into **Callback URL** and click **Submit Callback URL**. Do it within 5 minutes.
+5. When it says the authentication succeeded, you're done.
+
+<Callout type="ok">
+Click **Auth Files** on the left: there's a new Codex entry. Click its **Models** button to see what this account can use.
+</Callout>
+
+Your plan decides the models: the free plan has a few, while Plus, Team and Pro add the newest large models. Every plan's list also has 8 image models (`gpt-image-…`); whether a free account can actually make images, and how many, is up to OpenAI. The full list for each plan is in [the ChatGPT section](/en/models/#a-codex).
+
+Step-by-step with more detail: [Add a ChatGPT (Codex) account](/en/howto/add-codex/). Puzzled by the localhost page: [After authorizing, you land on a localhost page that won't open](/en/howto/localhost-page/).
+
+## If you have other accounts
+
+Find what you have, and that tells you how to add it. Click a name to see that provider's <Term k="模型" text="models" />, its catch, and the source.
+
+### Sign in, then paste the URL back
+
+<List pick={(a) => a.how === "paste" && !off(a)} />
+
+Same steps as ChatGPT above: find the provider under **OAuth Login**. Two differences. Grok's page sometimes shows only a code; pasting that code works too. And for Antigravity, **don't use your main Google account**.
+
+### Sign in with a code
+
+<List pick={(a) => a.how === "code"} />
+
+1. Find the provider under **OAuth Login** and click its sign-in button. Kimi has separate buttons for kimi.com and kimi.ai; pick the site where you registered.
+2. The management center shows a **device code**. Click **Open Link**, sign in, and enter the code.
+3. Nothing to paste back. When the management center says it succeeded, you're done.
+
+GitHub Copilot model names **must start with `copilot/`**, such as `copilot/claude-opus-5`, or they aren't found.
+
+### Paste an API key
+
+<List pick={(a) => a.how === "key" && !off(a)} />
+
+1. Click **AI Providers** on the left, add a provider and pick the matching one. An OpenAI Platform key goes under **Codex**.
+2. Paste the key and save.
+
+Gemini in detail: [Add a Google (Gemini) account](/en/howto/add-gemini/).
+
+### Enter an address and a key (OpenAI-compatible)
+
+<List pick={(a) => a.how === "compat"} />
+
+Under **AI Providers**, choose **<Term k="OpenAI 兼容" text="OpenAI Compatible" />** and enter that provider's address, your key and the models you want. Steps and the addresses of a few common providers: [Paste another provider's API key](/en/howto/add-api-key/).
+
+<Callout type="warn">
+The one-click "sponsor relays" in the management center are ads, not CLIProxyAPI features. You can ignore them.
+</Callout>
+
+### Needs a plugin on the server first
+
+<List pick={(a) => a.how === "plugin"} />
+
+It's no longer built in; the official plugin has to be installed on the server first. Whether the plugin works with the current version is unverified, and travellers don't need it.
+
+### Don't, or can't
+
+<List pick={off} />
+
+<Callout type="no" title="Don't connect a Claude subscription">
+Anthropic's policy doesn't allow plugging a Claude subscription (Pro, Max) into tools like this. The management center does show an **Anthropic OAuth** button; leave it alone. Using the Claude Code **tool** with your API, backed by a ChatGPT account, is a different thing and is fine. See step 4.
+</Callout>
+
+## Can I add more than one account?
+
+Yes, as long as they're your own. With several accounts from the same provider, the program takes turns by default. When one account's <Term k="额度" text="quota" /> runs out, adding another of your own helps. Don't add family's or friends' accounts, and don't share the API.
+
+## Stuck?
+
+<Q q="After approving, I land on a localhost page that won't load?">
+Expected. Copy the full URL from the address bar into **Callback URL** in the management center and click **Submit Callback URL**. More in [this how-to](/en/howto/localhost-page/).
+</Q>
+<Q q="Pasting it back fails?">
+Three usual causes: more than 5 minutes passed; the URL wasn't copied whole (it runs from `http` to the very end); or it's the URL from an earlier attempt. Click **Start Codex Login** again and use the new URL.
+</Q>
+<Q q="The sign-in page won't load, or keeps spinning?">
+That page is the provider's own site, opened in your browser. Check that your current network can open chatgpt.com (or that provider's site).
+</Q>
+<Q q="The account shows under Auth Files, but its models are empty?">
+Wait a moment and refresh; the server needs a little time to load it. Still empty? Delete the entry and sign in again.
+</Q>
+
+<Checkpoint id="accounts" items={[
+  "I added at least one AI account of my own",
+  "I can see it under Auth Files or AI Providers",
+  "I did not connect a Claude subscription",
+]} />

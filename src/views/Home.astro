@@ -1,0 +1,180 @@
+---
+// 首页（中英文共用）：一句话说清价值、打个比方（转换插头）+ 一张图、配好之后有什么、它不是什么、能接哪些账号（读 accounts.js）、
+// 完整路线（xxd-steps 竖排）、适不适合、卡住了找谁
+import Site from "../layouts/Site.astro";
+import Contact from "../components/Contact.astro";
+import { STEPS, stepHref, link, modelsHref, langOf, t, VPS } from "../data/nav.js";
+import { ACCOUNTS, VERDICTS } from "../data/accounts.js";
+const lang = langOf(Astro.url.pathname);
+const en = lang === "en";
+const C = {
+  zh: {
+    title: "小小东 CLIProxyAPI 教程",
+    h1: "你已经付费的 AI 账号，在哪个 AI 工具里都能用",
+    lead: "CLIProxyAPI 是装在你服务器上的一个小程序。它把你的 ChatGPT 等账号变成一个接口，Cherry Studio、写代码的工具、你自己写的小程序都能接上。不用另外买 API，也不用每个工具注册一遍。",
+    start: "从第 0 步开始", models: "先看哪些账号能用",
+    noServer: ["还没有服务器？先做", "小小东 VPS 教程", "，CLIProxyAPI 会一起装好，这里接着往下讲。"],
+    likeH: "打个比方：出差带的万能转换插头",
+    likeP: "各国插座不一样，手里的插头插不进去。AI 也一样：ChatGPT 账号只能在 ChatGPT 自己的 App 里用，别的工具各认各的格式。CLIProxyAPI 就是插在中间的那个转换插头。",
+    fm: {
+      dev: ["AppWindow", "你的 AI 工具", "Cherry Studio、Codex、Claude Code、自己写的程序。"],
+      srv: ["Server", "CLIProxyAPI", "在你自己的服务器上，只给你用。"],
+      web: ["KeyRound", "你的 AI 账号", "ChatGPT、Kimi、Grok、Gemini、DeepSeek……"],
+      c1: "填一个地址和 Key", c2: "用你自己的账号去问",
+    },
+    howH: "比如在 Cherry Studio 里问一句话：",
+    how: ["Cherry Studio 把问题发到你服务器上的那个地址。", "CLIProxyAPI 看你要的是哪个模型，用你登录好的账号去问。", "回答原路送回来。扣的是你账号自己的额度。"],
+    note: "请求是从你的海外服务器发出去的，所以在国内也能用，账号看到的一直是同一个地址。",
+    getH: "配好之后你有什么",
+    get: [
+      ["一个账号，到处能用", "已经付费的 ChatGPT，在 Cherry Studio、Codex、Claude Code、自己写的程序里都能用，不用另外买 API。"],
+      ["一个地址，多家模型", "ChatGPT、Kimi、Grok、Gemini、DeepSeek 放在同一个地址后面。工具里只填一次，换模型只改一个名字。"],
+      ["能做图", "ChatGPT 账号自带出图模型（`gpt-image-…`），作者天天用它做图。"],
+      ["只有你自己用", "装在你自己的服务器上，Key 只有你有。程序自动更新，配置每天备份。"],
+    ],
+    notH: "先说清楚它不是什么",
+    not: [
+      ["不会凭空多出额度", "用的永远是你账号自己的额度和费用。"],
+      ["不是破解，也不是共享", "只接你自己的账号，接口也只给你自己用。"],
+      ["只在 App 里聊天的人用不着", "只在 ChatGPT、Claude 自己的 App 里聊天，就不用学这个。"],
+    ],
+    accH: "能接哪些账号", accP: "一句话：有一个 ChatGPT 账号就够了。每一家能用哪些模型、坑在哪、出处在哪，看完整清单。",
+    accYes: "能用", accNo: "别接或接不了", accAll: "完整清单：哪些能用、哪些不能",
+    stepsH: "完整路线", stepsP: "按顺序做。每一步结尾都有检查点，确认做对了再往下。第一次大约 20 分钟。", pending: "编写中", optional: "选修，可以跳过", dot: " · ", stepsLabel: (n, first) => `完整路线：共 ${n} 步，从第 ${first} 步开始`,
+    fitH: "适不适合你", fitYes: "适合", fitNo: "不适合",
+    yes: ["已经在付费用 ChatGPT（或 Kimi、Grok），还想在别的工具里用", "想用 Cherry Studio、Codex、Claude Code 这类工具，又不想另外买 API", "想用 AI 做图，或者写点自己的小程序"],
+    no: ["只在 ChatGPT、Claude 自己的 App 里聊天：你不需要它", "想把接口分给朋友、卖给别人：只接你自己的账号", "主要靠 Claude 订阅：Anthropic 不允许接进来"],
+  },
+  en: {
+    title: "XXD CLIProxyAPI Guide",
+    h1: "Use the AI accounts you already pay for in any AI tool",
+    lead: "CLIProxyAPI is a small program on your server. It turns your ChatGPT and other accounts into one API that Cherry Studio, coding tools and your own little programs can plug into. No separate API to buy, no signing up in every tool.",
+    start: "Start at step 0", models: "See which accounts work",
+    noServer: ["No server yet? Do the ", "XXD VPS Guide", " first. It installs CLIProxyAPI for you, and this guide picks up from there."],
+    likeH: "Think of a travel plug adapter",
+    likeP: "Every country has its own sockets, and your plug won't fit. AI is the same: a ChatGPT account only works in ChatGPT's own app, and every other tool expects its own format. CLIProxyAPI is the adapter in the middle.",
+    fm: {
+      dev: ["AppWindow", "Your AI tools", "Cherry Studio, Codex, Claude Code, your own code."],
+      srv: ["Server", "CLIProxyAPI", "On your own server, used only by you."],
+      web: ["KeyRound", "Your AI accounts", "ChatGPT, Kimi, Grok, Gemini, DeepSeek…"],
+      c1: "One address and key", c2: "Asks with your own account",
+    },
+    howH: "For example, when you ask Cherry Studio something:",
+    how: ["Cherry Studio sends the question to the address on your server.", "CLIProxyAPI sees which model you want and asks it with the account you signed in.", "The answer comes back the same way. It spends your own account's quota."],
+    note: "Requests leave from your overseas server, so it works even from China, and your accounts always see the same address.",
+    getH: "What you get",
+    get: [
+      ["One account, everywhere", "The ChatGPT plan you already pay for works in Cherry Studio, Codex, Claude Code and your own code. No separate API to buy."],
+      ["One address, many models", "ChatGPT, Kimi, Grok, Gemini and DeepSeek sit behind one address. Enter it once; switching models means changing one name."],
+      ["Images", "A ChatGPT account comes with image models (`gpt-image-…`). The author makes images with them every day."],
+      ["Only yours", "It runs on your own server and only you hold the key. It updates itself and backs up its settings daily."],
+    ],
+    notH: "What it is not",
+    not: [
+      ["Not extra quota", "It always spends your own account's quota and money."],
+      ["Not a crack, not sharing", "Connect only your own accounts, and keep the API to yourself."],
+      ["Not needed for app-only chat", "If you only chat in ChatGPT's or Claude's own apps, you can skip all of this."],
+    ],
+    accH: "Which accounts you can connect", accP: "In one line: a ChatGPT account is enough. For each provider's models, catches and sources, see the full list.",
+    accYes: "Work", accNo: "Don't, or can't", accAll: "The full list: what works and what doesn't",
+    stepsH: "The full route", stepsP: "Go in order. Each step ends with a checkpoint so you know it worked. The first time takes about 20 minutes.", pending: "In progress", optional: "Optional, safe to skip", dot: " · ", stepsLabel: (n, first) => `The full route: ${n} steps, starting at step ${first}`,
+    fitH: "Is it for you?", fitYes: "Good fit", fitNo: "Not a good fit",
+    yes: ["You already pay for ChatGPT (or Kimi, Grok) and want it in other tools", "You want Cherry Studio, Codex or Claude Code without buying a separate API", "You want AI images, or to write small programs of your own"],
+    no: ["You only chat in ChatGPT's or Claude's own apps: you don't need it", "You want to share the API with friends or sell it: connect only your own accounts", "You rely on a Claude subscription: Anthropic doesn't allow connecting it"],
+  },
+}[lang];
+const nameOf = (a) => (en ? a.name.en : a.name.zh);
+const works = ACCOUNTS.filter((a) => a.verdict === "best" || a.verdict === "ok" || a.verdict === "caveat");
+const not = ACCOUNTS.filter((a) => a.verdict === "dont" || a.verdict === "no");
+const md = (s) => s.replace(/`([^`]+)`/g, '<code class="xxd-code-inline">$1</code>');
+---
+<Site title={C.title} wide>
+  <div class="home">
+    <h1>{C.h1}</h1>
+    <p class="home__lead">{C.lead}</p>
+    <div class="home__cta">
+      <a class="xxd-btn" data-variant="primary" href={stepHref(STEPS[0], lang)}>{C.start}<i data-xxd-icon="ArrowRight" data-size="16"></i></a>
+      <a class="xxd-btn" href={modelsHref(lang)}>{C.models}</a>
+    </div>
+    <p class="fm__note home__vps"><i data-xxd-icon="Info" data-size="14"></i><span>{C.noServer[0]}<a class="xxd-link" href={en ? `${VPS}/en/` : VPS}>{C.noServer[1]}</a>{C.noServer[2]}</span></p>
+
+    <section aria-labelledby="h-like">
+      <h2 id="h-like">{C.likeH}</h2>
+      <p>{C.likeP}</p>
+      <div class="fm" data-three>
+        {["dev", "srv", "web"].map((k) => (
+          <div class={`fm__box fm--${k}`} data-mine={k === "srv" ? "" : undefined}>
+            <i class="fm__icon" data-xxd-icon={C.fm[k][0]} data-size="20"></i>
+            <p class="fm__title">{C.fm[k][1]}</p>
+            <p class="fm__desc">{C.fm[k][2]}</p>
+          </div>
+        ))}
+        {["c1", "c2"].map((k) => (
+          <div class={`fm__conn fm--${k}`}>
+            <span class="fm__label">{C.fm[k]}</span>
+            <span class="fm__track" aria-hidden="true"><span class="fm__dot"></span><i class="fm__head" data-xxd-icon="ChevronRight" data-size="14"></i></span>
+          </div>
+        ))}
+      </div>
+      <p class="fm__how-h">{C.howH}</p>
+      <ol class="fm__how">{C.how.map((x) => <li>{x}</li>)}</ol>
+      <p class="fm__note"><i data-xxd-icon="Info" data-size="14"></i>{C.note}</p>
+    </section>
+
+    <section aria-labelledby="h-get">
+      <h2 id="h-get">{C.getH}</h2>
+      <ul class="xxd-list">
+        {C.get.map(([a, b]) => <li class="xxd-list__item"><div class="xxd-list__main"><div class="xxd-list__title">{a}</div><div class="xxd-list__meta" set:html={md(b)} /></div></li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-not">
+      <h2 id="h-not">{C.notH}</h2>
+      <div class="fit" data-three>
+        {C.not.map(([a, b]) => <div class="route"><h3><i data-xxd-icon="CircleX" data-size="18"></i>{a}</h3><p>{b}</p></div>)}
+      </div>
+    </section>
+
+    <section aria-labelledby="h-acc">
+      <h2 id="h-acc">{C.accH}</h2>
+      <p>{C.accP}</p>
+      <p class="home__acc-label">{C.accYes}</p>
+      <div class="xxd-cluster home__acc">
+        {works.map((a) => <a class="xxd-badge" data-tone={VERDICTS[a.verdict].tone} data-variant={a.verdict === "best" ? "solid" : undefined} href={`${modelsHref(lang)}#a-${a.id}`}>{nameOf(a)}</a>)}
+      </div>
+      <p class="home__acc-label">{C.accNo}</p>
+      <div class="xxd-cluster home__acc">
+        {not.map((a) => <a class="xxd-badge" data-tone="danger" href={`${modelsHref(lang)}#a-${a.id}`}>{nameOf(a)}</a>)}
+      </div>
+      <p><a class="xxd-link" href={modelsHref(lang)}>{C.accAll}</a></p>
+    </section>
+
+    <section aria-labelledby="h-steps">
+      <h2 id="h-steps">{C.stepsH}</h2>
+      <p>{C.stepsP}</p>
+      <ol class="xxd-steps roadmap" data-vertical start={STEPS[0].n} aria-label={C.stepsLabel(STEPS.length, STEPS[0].n)}>
+        {STEPS.map((s) => (
+          <li class="xxd-steps__item">
+            <span class="xxd-steps__mark" aria-hidden="true">{s.n}</span>
+            <span class="xxd-steps__text">
+              {s.ready
+                ? <span class="xxd-steps__title"><a class="xxd-steps__link" href={stepHref(s, lang)}>{t(s, "title", lang)}</a>{s.optional && <span class="xxd-badge roadmap__pending">{C.optional}</span>}</span>
+                : <span class="xxd-steps__title">{t(s, "title", lang)}<span class="xxd-badge roadmap__pending">{C.pending}</span></span>}
+              <span class="xxd-steps__desc">{t(s, "minutes", lang)}{C.dot}{t(s, "sum", lang)}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="h-fit">
+      <h2 id="h-fit">{C.fitH}</h2>
+      <div class="fit">
+        <div class="route"><h3><i data-xxd-icon="CircleCheck" data-size="18"></i>{C.fitYes}</h3><ul>{C.yes.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="route"><h3><i data-xxd-icon="CircleX" data-size="18"></i>{C.fitNo}</h3><ul>{C.no.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+    </section>
+
+    <Contact />
+  </div>
+</Site>

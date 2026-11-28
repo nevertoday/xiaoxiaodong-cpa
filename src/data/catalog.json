@@ -1,0 +1,3445 @@
+{
+ "checked": "2026-11-27",
+ "release": {
+  "tag": "v8.1.8",
+  "date": "2026-11-27",
+  "url": "https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.8"
+ },
+ "sections": {
+  "copilot": [
+   {
+    "id": "claude-fable-5",
+    "name": "Claude Fable 5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-fable-5.1",
+    "name": "Claude Fable 5.1",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-fable-5.2",
+    "name": "Claude Fable 5.2",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-haiku-4.5",
+    "name": "Claude Haiku 4.5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 144000
+   },
+   {
+    "id": "claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-opus-4.8-fast",
+    "name": "Claude Opus 4.8 (fast mode)",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-opus-5",
+    "name": "Claude Opus 5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-opus-5.5",
+    "name": "Claude Opus 5.5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-sonnet-5",
+    "name": "Claude Sonnet 5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-sonnet-5.5",
+    "name": "Claude Sonnet 5.5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "gemini-4-argon",
+    "name": "Gemini 4 Argon",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-4-carbon",
+    "name": "Gemini 4 Carbon",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "gemini-4-hydrogen",
+    "name": "Gemini 4 Hydrogen",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-4-neon",
+    "name": "Gemini 4 Neon",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "kimi-k3",
+    "name": "Kimi K3",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gpt-5.3-codex",
+    "name": "GPT-5.3-Codex",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 400000
+   },
+   {
+    "id": "gpt-5.6-luna",
+    "name": "GPT-5.6 Luna",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1050000
+   },
+   {
+    "id": "gpt-5.6-sol",
+    "name": "GPT-5.6 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1050000
+   },
+   {
+    "id": "gpt-6-astra",
+    "name": "GPT-6 Astra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1050000
+   },
+   {
+    "id": "gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "gpt-6-sol",
+    "name": "GPT-6 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "gpt-6.1-sol",
+    "name": "GPT-6.1 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1050000
+   },
+   {
+    "id": "gpt-6.1-terra",
+    "name": "GPT-6.1 Terra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "gpt-6.2-astra",
+    "name": "GPT-6.2 Astra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1050000
+   },
+   {
+    "id": "gpt-6.2-sol",
+    "name": "GPT-6.2 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1050000
+   },
+   {
+    "id": "grok-4.6",
+    "name": "Grok 4.6",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 500000
+   },
+   {
+    "id": "grok-4.7",
+    "name": "Grok 4.7",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 500000
+   },
+   {
+    "id": "mai-code-1.1-flash",
+    "name": "MAI-Code-1.1-Flash",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 256000
+   },
+   {
+    "id": "mai-code-2",
+    "name": "MAI Code 2",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1050000
+   },
+   {
+    "id": "mai-code-2-flash",
+    "name": "MAI Code 2 Flash",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1050000
+   }
+  ],
+  "claude": [
+   {
+    "id": "claude-haiku-4-5-20251001",
+    "name": "Claude 4.5 Haiku",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 200000
+   },
+   {
+    "id": "claude-sonnet-4-5-20250929",
+    "name": "Claude 4.5 Sonnet",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 200000
+   },
+   {
+    "id": "claude-sonnet-4-6",
+    "name": "Claude 4.6 Sonnet",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 200000
+   },
+   {
+    "id": "claude-opus-4-6",
+    "name": "Claude 4.6 Opus",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-opus-4-7",
+    "name": "Claude Opus 4.7",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-opus-4-8",
+    "name": "Claude Opus 4.8",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-opus-5",
+    "name": "Claude Opus 5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-sonnet-5",
+    "name": "Claude Sonnet 5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-fable-5",
+    "name": "Claude Fable 5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-fable-5-1",
+    "name": "Claude Fable 5.1",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-fable-5-2",
+    "name": "Claude Fable 5.2",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-opus-5-5",
+    "name": "Claude Opus 5.5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-sonnet-5-5",
+    "name": "Claude Sonnet 5.5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-haiku-5-5",
+    "name": "Claude Haiku 5.5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-opus-4-5-20251101",
+    "name": "Claude 4.5 Opus",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 200000
+   },
+   {
+    "id": "claude-opus-4-1-20250805",
+    "name": "Claude 4.1 Opus",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 200000
+   },
+   {
+    "id": "claude-opus-4-20250514",
+    "name": "Claude 4 Opus",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 200000
+   },
+   {
+    "id": "claude-sonnet-4-20250514",
+    "name": "Claude 4 Sonnet",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 200000
+   },
+   {
+    "id": "claude-3-7-sonnet-20250219",
+    "name": "Claude 3.7 Sonnet",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 128000
+   },
+   {
+    "id": "claude-3-5-haiku-20241022",
+    "name": "Claude 3.5 Haiku",
+    "in": [],
+    "out": [],
+    "context": 128000
+   }
+  ],
+  "gemini": [
+   {
+    "id": "gemini-2.5-pro",
+    "name": "Gemini 2.5 Pro",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-2.5-flash",
+    "name": "Gemini 2.5 Flash",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-2.5-flash-lite",
+    "name": "Gemini 2.5 Flash Lite",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3-pro-preview",
+    "name": "Gemini 3 Pro Preview",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.1-pro-preview",
+    "name": "Gemini 3.1 Pro Preview",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.1-flash-image-preview",
+    "name": "Gemini 3.1 Flash Image Preview",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text",
+     "image"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3-flash-preview",
+    "name": "Gemini 3 Flash Preview",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.1-flash-lite-preview",
+    "name": "Gemini 3.1 Flash Lite Preview",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3-pro-image-preview",
+    "name": "Gemini 3 Pro Image Preview",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text",
+     "image"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.5-flash",
+    "name": "Gemini 3.5 Flash",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash Lite",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.6-flash",
+    "name": "Gemini 3.6 Flash",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.8-flash",
+    "name": "Gemini 3.8 Flash",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-4-argon",
+    "name": "Gemini 4 Argon",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-omni-1.2-flash",
+    "name": "Gemini Omni 1.2 Flash",
+    "in": [
+     "text",
+     "image",
+     "video"
+    ],
+    "out": [
+     "text",
+     "video"
+    ],
+    "context": 131072
+   }
+  ],
+  "vertex": [
+   {
+    "id": "gemini-2.5-pro",
+    "name": "Gemini 2.5 Pro",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-2.5-flash",
+    "name": "Gemini 2.5 Flash",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-2.5-flash-image",
+    "name": "Gemini 2.5 Flash Image",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text",
+     "image"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-2.5-flash-lite",
+    "name": "Gemini 2.5 Flash Lite",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3-pro",
+    "name": "Gemini 3 Pro",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3-flash",
+    "name": "Gemini 3 Flash",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.1-pro",
+    "name": "Gemini 3.1 Pro",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.1-pro-preview",
+    "name": "Gemini 3.1 Pro Preview",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.1-flash-image",
+    "name": "Gemini 3.1 Flash Image",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text",
+     "image"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.1-flash-lite",
+    "name": "Gemini 3.1 Flash Lite",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3-pro-image",
+    "name": "Gemini 3 Pro Image",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text",
+     "image"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "imagen-4.0-generate-001",
+    "name": "Imagen 4.0 Generate",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "image"
+    ],
+    "context": null
+   },
+   {
+    "id": "imagen-4.0-ultra-generate-001",
+    "name": "Imagen 4.0 Ultra Generate",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "image"
+    ],
+    "context": null
+   },
+   {
+    "id": "imagen-3.0-generate-002",
+    "name": "Imagen 3.0 Generate",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "image"
+    ],
+    "context": null
+   },
+   {
+    "id": "imagen-3.0-fast-generate-001",
+    "name": "Imagen 3.0 Fast Generate",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "image"
+    ],
+    "context": null
+   },
+   {
+    "id": "imagen-4.0-fast-generate-001",
+    "name": "Imagen 4.0 Fast Generate",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "image"
+    ],
+    "context": null
+   },
+   {
+    "id": "gemini-3.5-flash",
+    "name": "Gemini 3.5 Flash",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash Lite",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.6-flash",
+    "name": "Gemini 3.6 Flash",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.8-flash",
+    "name": "Gemini 3.8 Flash",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-4-argon",
+    "name": "Gemini 4 Argon",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-4-carbon",
+    "name": "Gemini 4 Carbon",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-4-hydrogen",
+    "name": "Gemini 4 Hydrogen",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-4-neon",
+    "name": "Gemini 4 Neon",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-omni-1.2-flash",
+    "name": "Gemini Omni 1.2 Flash",
+    "in": [
+     "text",
+     "image",
+     "video"
+    ],
+    "out": [
+     "text",
+     "video"
+    ],
+    "context": 131072
+   }
+  ],
+  "gemini-cli": [
+   {
+    "id": "gemini-2.5-pro",
+    "name": "Gemini 2.5 Pro",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-2.5-flash",
+    "name": "Gemini 2.5 Flash",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-2.5-flash-lite",
+    "name": "Gemini 2.5 Flash Lite",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3-pro-preview",
+    "name": "Gemini 3 Pro Preview",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.1-pro-preview",
+    "name": "Gemini 3.1 Pro Preview",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3-flash-preview",
+    "name": "Gemini 3 Flash Preview",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.1-flash-lite-preview",
+    "name": "Gemini 3.1 Flash Lite Preview",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   }
+  ],
+  "aistudio": [
+   {
+    "id": "gemini-2.5-pro",
+    "name": "Gemini 2.5 Pro",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-2.5-flash",
+    "name": "Gemini 2.5 Flash",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-2.5-flash-lite",
+    "name": "Gemini 2.5 Flash Lite",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3-pro-preview",
+    "name": "Gemini 3 Pro Preview",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.1-pro-preview",
+    "name": "Gemini 3.1 Pro Preview",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3-flash-preview",
+    "name": "Gemini 3 Flash Preview",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.1-flash-lite-preview",
+    "name": "Gemini 3.1 Flash Lite Preview",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-pro-latest",
+    "name": "Gemini Pro Latest",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-flash-latest",
+    "name": "Gemini Flash Latest",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-flash-lite-latest",
+    "name": "Gemini Flash-Lite Latest",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-2.5-flash-image",
+    "name": "Gemini 2.5 Flash Image",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text",
+     "image"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.5-flash",
+    "name": "Gemini 3.5 Flash",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash Lite",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.6-flash",
+    "name": "Gemini 3.6 Flash",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.8-flash",
+    "name": "Gemini 3.8 Flash",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-4-argon",
+    "name": "Gemini 4 Argon",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-4-carbon",
+    "name": "Gemini 4 Carbon",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-4-hydrogen",
+    "name": "Gemini 4 Hydrogen",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-omni-1.2-flash",
+    "name": "Gemini Omni 1.2 Flash",
+    "in": [
+     "text",
+     "image",
+     "video"
+    ],
+    "out": [
+     "text",
+     "video"
+    ],
+    "context": 131072
+   }
+  ],
+  "codex-free": [
+   {
+    "id": "gpt-6-chat-thinking",
+    "name": "GPT-6 Chat Thinking",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-6-luna",
+    "name": "GPT 6.0 Luna",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-5.6-terra",
+    "name": "GPT 5.6 Terra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 372000
+   },
+   {
+    "id": "gpt-5.6-luna",
+    "name": "GPT 5.6 Luna",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 372000
+   },
+   {
+    "id": "codex-auto-review",
+    "name": "Codex Auto Review",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   }
+  ],
+  "codex-team": [
+   {
+    "id": "gpt-6.2-astra",
+    "name": "GPT 6.2 Astra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-6.2-sol",
+    "name": "GPT 6.2 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 500000
+   },
+   {
+    "id": "gpt-6-astra",
+    "name": "GPT 6.0 Astra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-6-sol",
+    "name": "GPT 6.0 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-6.1-sol",
+    "name": "GPT 6.1 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-6.1-terra",
+    "name": "GPT 6.1 Terra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 500000
+   },
+   {
+    "id": "gpt-6-luna",
+    "name": "GPT 6.0 Luna",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-6-chat-thinking",
+    "name": "GPT-6 Chat Thinking",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-5.6-sol",
+    "name": "GPT 5.6 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 372000
+   },
+   {
+    "id": "gpt-5.6-terra",
+    "name": "GPT 5.6 Terra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 372000
+   },
+   {
+    "id": "gpt-5.6-luna",
+    "name": "GPT 5.6 Luna",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 372000
+   },
+   {
+    "id": "codex-auto-review",
+    "name": "Codex Auto Review",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   }
+  ],
+  "codex-plus": [
+   {
+    "id": "gpt-6.2-astra",
+    "name": "GPT 6.2 Astra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-6.2-sol",
+    "name": "GPT 6.2 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 500000
+   },
+   {
+    "id": "gpt-6-astra",
+    "name": "GPT 6.0 Astra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-6-sol",
+    "name": "GPT 6.0 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-6.1-sol",
+    "name": "GPT 6.1 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-6.1-terra",
+    "name": "GPT 6.1 Terra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 500000
+   },
+   {
+    "id": "gpt-6-luna",
+    "name": "GPT 6.0 Luna",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-6-chat-thinking",
+    "name": "GPT-6 Chat Thinking",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-5.6-sol",
+    "name": "GPT 5.6 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 372000
+   },
+   {
+    "id": "gpt-5.6-terra",
+    "name": "GPT 5.6 Terra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 372000
+   },
+   {
+    "id": "gpt-5.6-luna",
+    "name": "GPT 5.6 Luna",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 372000
+   },
+   {
+    "id": "codex-auto-review",
+    "name": "Codex Auto Review",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   }
+  ],
+  "codex-pro": [
+   {
+    "id": "gpt-6.2-astra",
+    "name": "GPT 6.2 Astra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-6.2-sol",
+    "name": "GPT 6.2 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 500000
+   },
+   {
+    "id": "gpt-6-astra",
+    "name": "GPT 6.0 Astra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-6-sol",
+    "name": "GPT 6.0 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-6.1-sol",
+    "name": "GPT 6.1 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-6.1-terra",
+    "name": "GPT 6.1 Terra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 500000
+   },
+   {
+    "id": "gpt-6-luna",
+    "name": "GPT 6.0 Luna",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-6-chat-thinking",
+    "name": "GPT-6 Chat Thinking",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-5.6-sol",
+    "name": "GPT 5.6 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 921000
+   },
+   {
+    "id": "gpt-5.6-terra",
+    "name": "GPT 5.6 Terra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 921000
+   },
+   {
+    "id": "gpt-5.6-luna",
+    "name": "GPT 5.6 Luna",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 921000
+   },
+   {
+    "id": "codex-auto-review",
+    "name": "Codex Auto Review",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   }
+  ],
+  "kimi": [
+   {
+    "id": "kimi-k2",
+    "name": "Kimi K2",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 131072
+   },
+   {
+    "id": "kimi-k2-thinking",
+    "name": "Kimi K2 Thinking",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 131072
+   },
+   {
+    "id": "kimi-k2.5",
+    "name": "Kimi K2.5",
+    "in": [
+     "text",
+     "image",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 262144
+   },
+   {
+    "id": "kimi-k2.6",
+    "name": "Kimi K2.6",
+    "in": [
+     "text",
+     "image",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 262144
+   },
+   {
+    "id": "kimi-k2.7-code",
+    "name": "Kimi K2.7 Code",
+    "in": [
+     "text",
+     "image",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 262144
+   },
+   {
+    "id": "kimi-k2.7-code-highspeed",
+    "name": "Kimi K2.7 Code HighSpeed",
+    "in": [
+     "text",
+     "image",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 262144
+   },
+   {
+    "id": "kimi-k2.8",
+    "name": "Kimi K2.8 Preview",
+    "in": [
+     "text",
+     "image",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "kimi-k2.8-code",
+    "name": "Kimi K2.8 Code Preview",
+    "in": [
+     "text",
+     "image",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "kimi-k3",
+    "name": "Kimi K3",
+    "in": [
+     "text",
+     "image",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "kimi-k3-256k",
+    "name": "Kimi K3 256K",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 262144
+   },
+   {
+    "id": "kimi-k3.1-pro",
+    "name": "Kimi K3.1 Pro",
+    "in": [
+     "text",
+     "image",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "kimi-k3.1-pro-highspeed",
+    "name": "Kimi K3.1 Pro Highspeed",
+    "in": [
+     "text",
+     "image",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   }
+  ],
+  "antigravity": [
+   {
+    "id": "claude-opus-4-6-thinking",
+    "name": "Claude Opus 4.6 (Thinking)",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 200000
+   },
+   {
+    "id": "claude-sonnet-4-6",
+    "name": "Claude Sonnet 4.6 (Thinking)",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 200000
+   },
+   {
+    "id": "claude-opus-5-5-high",
+    "name": "Claude Opus 5.5 (High)",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-sonnet-5-5-high",
+    "name": "Claude Sonnet 5.5 (High)",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "gemini-4-argon-high",
+    "name": "Gemini 4 Argon",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-4-carbon-high",
+    "name": "Gemini 4 Carbon",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-4-hydrogen-xhigh",
+    "name": "Gemini 4 Hydrogen",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-4-neon-xhigh",
+    "name": "Gemini 4 Neon",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.8-flash-high",
+    "name": "Gemini 3.8 Flash",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.8-flash-tiered",
+    "name": "Gemini 3.8 Flash (Tiered)",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3-flash",
+    "name": "Gemini 3 Flash",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.1-flash-image",
+    "name": "Gemini 3.1 Flash Image",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text",
+     "image"
+    ],
+    "context": null
+   },
+   {
+    "id": "gpt-oss-120b-medium",
+    "name": "GPT-OSS 120B (Medium)",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 114000
+   },
+   {
+    "id": "gemini-3.1-flash-lite",
+    "name": "Gemini 3.1 Flash Lite",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash Lite",
+    "in": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   }
+  ],
+  "xai": [
+   {
+    "id": "grok-4.7",
+    "name": "Grok 4.7",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 500000
+   },
+   {
+    "id": "grok-4.7-build-fast",
+    "name": "Grok 4.7 Fast",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 500000
+   },
+   {
+    "id": "grok-4.6",
+    "name": "Grok 4.6",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 500000
+   },
+   {
+    "id": "grok-build-0.1",
+    "name": "Grok Build 0.1",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 256000
+   },
+   {
+    "id": "grok-4.5",
+    "name": "Grok 4.5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 500000
+   },
+   {
+    "id": "grok-4.3",
+    "name": "Grok 4.3",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "grok-4.20-0309-reasoning",
+    "name": "Grok 4.20 0309 Reasoning",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 2000000
+   },
+   {
+    "id": "grok-4.20-0309-non-reasoning",
+    "name": "Grok 4.20 0309 Non Reasoning",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 2000000
+   },
+   {
+    "id": "grok-4.20-multi-agent-0309",
+    "name": "Grok 4.20 Multi Agent 0309",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 2000000
+   },
+   {
+    "id": "grok-3-mini",
+    "name": "Grok 3 Mini",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 131072
+   },
+   {
+    "id": "grok-3-mini-fast",
+    "name": "Grok 3 Mini Fast",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 131072
+   },
+   {
+    "id": "grok-composer-2.5-fast",
+    "name": "Composer 2.5 Fast",
+    "in": [],
+    "out": [],
+    "context": 200000
+   },
+   {
+    "id": "grok-imagine-image",
+    "name": "grok-imagine-image",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "image"
+    ],
+    "context": null
+   },
+   {
+    "id": "grok-imagine-image-2.0",
+    "name": "grok-imagine-image-2.0",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "image"
+    ],
+    "context": null
+   },
+   {
+    "id": "grok-imagine-image-quality",
+    "name": "grok-imagine-image-quality",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "image"
+    ],
+    "context": null
+   },
+   {
+    "id": "grok-imagine-video",
+    "name": "grok-imagine-video",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "video"
+    ],
+    "context": null
+   },
+   {
+    "id": "grok-imagine-video-1.5",
+    "name": "grok-imagine-video-1.5",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "video"
+    ],
+    "context": null
+   },
+   {
+    "id": "grok-imagine-video-1.5-lite",
+    "name": "Grok Imagine Video 1.5 Lite",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "video"
+    ],
+    "context": null
+   }
+  ],
+  "meta": [
+   {
+    "id": "muse-ember-1.0",
+    "name": "Muse Ember 1.0",
+    "in": [
+     "text",
+     "image",
+     "video",
+     "audio"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "muse-wonder-1.0",
+    "name": "Muse Wonder 1.0",
+    "in": [
+     "text",
+     "image",
+     "video",
+     "audio"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1007997
+   },
+   {
+    "id": "muse-wonder-1.0-contributor",
+    "name": "Muse Wonder 1.0 Contributor",
+    "in": [
+     "text",
+     "image",
+     "video",
+     "audio"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1007997
+   },
+   {
+    "id": "muse-wonder-full-1.0",
+    "name": "Muse Wonder Full 1.0",
+    "in": [
+     "text",
+     "image",
+     "video",
+     "audio"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1007997
+   },
+   {
+    "id": "muse-wonder-full-1.0-contributor",
+    "name": "Muse Wonder Full 1.0 Contributor",
+    "in": [
+     "text",
+     "image",
+     "video",
+     "audio"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1007997
+   },
+   {
+    "id": "muse-spark-1.3",
+    "name": "Muse Spark 1.3",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "muse-spark-1.3-contributor",
+    "name": "Muse Spark 1.3 Contributor",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "muse-spark-1.2",
+    "name": "Muse Spark 1.2",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "muse-spark-1.2-contributor",
+    "name": "Muse Spark 1.2 Contributor",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "muse-spark-1.1",
+    "name": "Muse Spark 1.1",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   }
+  ],
+  "devin": [
+   {
+    "id": "swe-2-1",
+    "name": "SWE-2.1",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 262144
+   },
+   {
+    "id": "swe-2",
+    "name": "SWE-2",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 262000
+   },
+   {
+    "id": "swe-2-flash",
+    "name": "SWE-2 Flash",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 262144
+   },
+   {
+    "id": "claude-fable-5-2",
+    "name": "Claude Fable 5.2",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-opus-5-5",
+    "name": "Claude Opus 5.5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "gpt-6-2-astra",
+    "name": "GPT-6.2 Astra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1050000
+   },
+   {
+    "id": "gpt-6-astra",
+    "name": "GPT-6 Astra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "gpt-6-sol",
+    "name": "GPT-6 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "gemini-4-carbon",
+    "name": "Gemini 4 Carbon",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "kimi-k3-1-pro",
+    "name": "Kimi K3.1 Pro",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "glm-5-3",
+    "name": "GLM-5.3",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "claude-sonnet-5-5",
+    "name": "Claude Sonnet 5.5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "gemini-3-8-flash",
+    "name": "Gemini 3.8 Flash",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "claude-opus-4-7",
+    "name": "Claude Opus 4.7",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-opus-4-8",
+    "name": "Claude Opus 4.8",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-opus-5",
+    "name": "Claude Opus 5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-5-fable",
+    "name": "Claude Fable 5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-fable-5-1",
+    "name": "Claude Fable 5.1",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-sonnet-5",
+    "name": "Claude Sonnet 5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "claude-haiku-5-5",
+    "name": "Claude Haiku 5.5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "gemini-3-5-flash",
+    "name": "Gemini 3.5 Flash",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3-6-flash",
+    "name": "Gemini 3.6 Flash",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-3-7-flash",
+    "name": "Gemini 3.7 Flash",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-4-argon",
+    "name": "Gemini 4 Argon",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-4-hydrogen",
+    "name": "Gemini 4 Hydrogen",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gemini-4-neon",
+    "name": "Gemini 4 Neon",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "gpt-5-6-sol",
+    "name": "GPT-5.6 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "gpt-5-6-terra",
+    "name": "GPT-5.6 Terra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "gpt-5-6-luna",
+    "name": "GPT-5.6 Luna",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "gpt-6-2-sol",
+    "name": "GPT-6.2 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1050000
+   },
+   {
+    "id": "gpt-6-1-sol",
+    "name": "GPT-6.1 Sol",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "gpt-6-1-terra",
+    "name": "GPT-6.1 Terra",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "glm-5-2",
+    "name": "GLM-5.2",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 200000
+   },
+   {
+    "id": "glm-5-2-1m",
+    "name": "GLM-5.2 High 1M",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "grok-4-6",
+    "name": "Grok 4.6",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 500000
+   },
+   {
+    "id": "grok-4-7",
+    "name": "Grok 4.7",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 500000
+   },
+   {
+    "id": "muse-wonder-1-0",
+    "name": "Muse Wonder",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "nemotron-3-5-super",
+    "name": "Nemotron 3.5 Super",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "nemotron-3-5-lightning",
+    "name": "Nemotron 3.5 Lightning",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "kimi-k3",
+    "name": "Kimi K3",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "glm-5-3-flash",
+    "name": "GLM-5.3 Flash",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "deepseek-v4-flash",
+    "name": "DeepSeek V4 Flash",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "deepseek-v4-1-flash-1017",
+    "name": "DeepSeek V4.1 Flash",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "swe-1-7",
+    "name": "SWE-1.7",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 262000
+   },
+   {
+    "id": "swe-2-flash-lightning",
+    "name": "SWE-2 Flash Medium Ultrafast Lightning",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 262144
+   },
+   {
+    "id": "swe-2-lightning",
+    "name": "SWE-2 Medium Ultrafast Lightning",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 262144
+   },
+   {
+    "id": "claude-opus-4-6",
+    "name": "Claude Opus 4.6",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 200000
+   },
+   {
+    "id": "claude-opus-4-6-1m",
+    "name": "Claude Opus 4.6 1M",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "gpt-5-4",
+    "name": "GPT-5.4",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-5-5",
+    "name": "GPT-5.5",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 272000
+   },
+   {
+    "id": "gpt-5-4-mini",
+    "name": "GPT-5.4 Mini",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 400000
+   },
+   {
+    "id": "claude-sonnet-4-6",
+    "name": "Claude Sonnet 4.6",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 200000
+   },
+   {
+    "id": "claude-sonnet-4-6-1m",
+    "name": "Claude Sonnet 4.6 1M",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "kimi-k2-6",
+    "name": "Kimi K2.6",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 262144
+   },
+   {
+    "id": "kimi-k2-7",
+    "name": "Kimi K2.7",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 262144
+   },
+   {
+    "id": "nemotron-3-ultra",
+    "name": "Nemotron 3 Ultra",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1000000
+   },
+   {
+    "id": "swe-1-6",
+    "name": "SWE-1.6",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 200000
+   },
+   {
+    "id": "deepseek-v4-pro",
+    "name": "DeepSeek V4 Pro",
+    "in": [
+     "text"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 1048576
+   },
+   {
+    "id": "swe-2-1-lightning",
+    "name": "SWE-2.1 Ultrafast Lightning",
+    "in": [
+     "text",
+     "image"
+    ],
+    "out": [
+     "text"
+    ],
+    "context": 262144
+   }
+  ]
+ },
+ "builtin": {
+  "codex": [
+   "gpt-image-1.5",
+   "gpt-image-2",
+   "gpt-image-2.5-flare",
+   "gpt-image-2.5-sunburst",
+   "gpt-image-2.5",
+   "gpt-image-2.6-flare",
+   "gpt-image-2.6-sunburst",
+   "gpt-image-2.6"
+  ],
+  "xai": [
+   "grok-imagine-image",
+   "grok-imagine-image-quality",
+   "grok-imagine-image-2.0",
+   "grok-imagine-video",
+   "grok-imagine-video-1.5",
+   "grok-imagine-video-1.5-lite",
+   "grok-tts",
+   "grok-voice-tts-1.0"
+  ]
+ }
+}

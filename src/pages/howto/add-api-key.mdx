@@ -1,0 +1,73 @@
+---
+layout: ../../layouts/HowTo.astro
+slug: add-api-key
+time: 5 分钟
+for: 有 DeepSeek、智谱、OpenRouter 等 API Key 的人
+step: 2
+description: 用「OpenAI 兼容」把 DeepSeek、智谱 GLM、OpenRouter、硅基流动这类服务的 API Key 接进 CLIProxyAPI，以及其他几种 Key 该填在哪。
+---
+import Callout from "../../components/Callout.astro";
+import Term from "../../components/Term.astro";
+import Q from "../../components/Q.astro";
+
+DeepSeek、智谱 GLM、OpenRouter、硅基流动这类服务，只能用「<Term k="OpenAI 兼容" />」接进来。它们按用量收钱，钱扣在那一家，质量和条款也看那一家。
+
+## 要准备的两样
+
+- **那一家的 API Key。** 在那一家网站的控制台里创建。
+- **那一家的 OpenAI 兼容地址。** 几家常用的：
+
+| 服务 | 填进「服务地址」 |
+|---|---|
+| DeepSeek | `https://api.deepseek.com/v1` |
+| OpenRouter | `https://openrouter.ai/api/v1` |
+| 智谱（GLM） | `https://open.bigmodel.cn/api/paas/v4` |
+| 硅基流动 | `https://api.siliconflow.cn/v1` |
+
+以那一家文档里写的为准。程序会在这个地址后面接上 `/chat/completions`，所以地址填到 `/chat/completions` 前面那一截就对了。
+
+## 步骤
+
+1. 登录管理中心，左边点「AI 提供商」，添加一个提供商，选「OpenAI 兼容」。
+2. **名称**：随便起一个你认得的，比如 `deepseek`。
+3. **服务地址**：上面表里那一家的地址。
+4. **API 密钥**：粘贴那一家的 Key。
+5. **模型**：点「从端点拉取」，管理中心会去那一家拉一份模型清单。勾上你要用的，点「应用」。拉不到的话，点「添加模型」，照那一家文档里的名字一个个填。
+6. 保存。
+
+<Callout type="ok">
+在浏览器打开 `https://你的IP:8318/v1/models?key=你的API Key`，清单里多了你刚勾上的那几个模型名。
+</Callout>
+
+工具里填的模型名，就用清单里显示的名字。
+
+## 出图模型要单独打勾
+
+那一家有出图模型，你又想通过「出图接口」（`/v1/images/generations`）调用它，要在那个模型上勾「允许图片端点」。不勾的话，出图接口不认它。
+
+## 其他几种 Key 填在哪
+
+不是所有 Key 都走「OpenAI 兼容」。下面这几种在「AI 提供商」里有自己的一栏：
+
+| 你手上的 Key | 填在哪一栏 | 说明 |
+|---|---|---|
+| OpenAI 官方 API Key | 「Codex」 | 按量付费，和 ChatGPT 订阅是两回事，见 [这一节](/models/#a-openai-key) |
+| Gemini API Key | 「Gemini」 | 见 [加 Google（Gemini）账号](/howto/add-gemini/) |
+| xAI（Grok）的 API Key | 「xAI」 | 也可以用 Grok 账号登录，见 [这一节](/models/#a-xai) |
+| Claude 官方 API Key | 「Claude」 | 能接，但作者不建议，原因见 [这一节](/models/#a-claude-key) |
+
+<Callout type="warn" title="赞助商中转是广告">
+「AI 提供商」里能一键添加的那几家「赞助商中转」是广告，不是 CLIProxyAPI 的功能。要不要买它们的服务，跟这个教程无关。
+</Callout>
+
+## 卡住了？
+
+<Q q="「从端点拉取」拉不到模型，或者提示端点未返回任何模型？">
+多半是地址填错了：多了或者少了 `/v1`，或者把 `/chat/completions` 也填进去了。也可能是 Key 不对。对照那一家的文档再看一遍。
+</Q>
+<Q q="调用时报余额不足、401 或者 402？">
+这些是那一家返回的：Key 不对，或者账户里没钱了。到那一家的网站充值或者换一把 Key。
+</Q>
+<Q q="模型名和那一家文档里写的不一样？">
+工具里用 `/v1/models` 清单里显示的名字，那是你的服务器认的名字。
+</Q>

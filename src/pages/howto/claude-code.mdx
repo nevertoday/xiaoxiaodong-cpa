@@ -1,0 +1,90 @@
+---
+layout: ../../layouts/HowTo.astro
+slug: claude-code
+time: 5 分钟
+for: 想用 Claude Code 写代码、手上是 ChatGPT 等账号的人
+step: 4
+description: 设三个环境变量，让 Claude Code 走你的 CLIProxyAPI，背后用你的 ChatGPT 账号。先分清「用这个工具」和「接 Claude 订阅」。
+---
+import Callout from "../../components/Callout.astro";
+import Term from "../../components/Term.astro";
+import Q from "../../components/Q.astro";
+import Copy from "../../components/Copy.astro";
+import Tabs from "../../components/Tabs.astro";
+
+export const CC_JSON = `{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://你的IP:8318",
+    "ANTHROPIC_AUTH_TOKEN": "你的API Key",
+    "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1"
+  }
+}`;
+
+## 先分清两件事
+
+<Callout type="warn" title="工具可以用，订阅别接">
+- **用 Claude Code 这个工具连你的接口：没问题。** 背后用的是你的 ChatGPT 账号（或者你加的别的账号）。
+- **把 Claude 订阅账号接进 CLIProxyAPI：不行。** Anthropic 的政策不允许。
+</Callout>
+
+只接了 ChatGPT 账号的话，Claude Code 里要选 `gpt-…` 开头的模型。你的服务器上没有 Claude 的模型，选 Claude 的名字会报「模型不存在」。
+
+## 要准备的
+
+- 电脑上装好 Claude Code，按 [Anthropic 的官方文档](https://code.claude.com/docs/en/overview) 装；
+- 登录信息文件里的「API Key」；
+- 一个你服务器清单里有的模型名，比如 `gpt-6-luna`。
+
+## 设好环境变量再启动
+
+在终端（Mac）或 PowerShell（Windows）里，把下面这段的 `你的IP` 和 `你的API Key` 换成你自己的，粘贴进去回车。**地址不带 `/v1`。**
+
+<Tabs id="os" items={[["mac", "Mac"], ["win", "Windows"]]}>
+<div slot="mac">
+
+<Copy id="cc-mac" lang="bash" title="Mac 终端" code={`export ANTHROPIC_BASE_URL="https://你的IP:8318"
+export ANTHROPIC_AUTH_TOKEN="你的API Key"
+export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1
+claude`} />
+
+</div>
+<div slot="win">
+
+<Copy id="cc-win" lang="powershell" title="Windows PowerShell" code={`$env:ANTHROPIC_BASE_URL = "https://你的IP:8318"
+$env:ANTHROPIC_AUTH_TOKEN = "你的API Key"
+$env:CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY = "1"
+claude`} />
+
+</div>
+</Tabs>
+
+Claude Code 打开以后，输入 `/model`，选一个你服务器上有的模型，比如 `gpt-6-luna`，再问一句话试试。
+
+<Callout type="ok">
+Claude Code 能正常回答，用的是你选的那个模型。
+</Callout>
+
+这样设的环境变量只在这一个终端窗口里有效。关掉窗口、开新窗口，要重新设一遍。
+
+## 长期用：写进 settings.json
+
+不想每次都设，就写进 Claude Code 的配置文件 `~/.claude/settings.json`（Windows 是 `C:\Users\你的用户名\.claude\settings.json`）：
+
+<Copy id="cc-json" lang="json" title="~/.claude/settings.json" code={CC_JSON} />
+
+文件里原来就有内容的话，只把 `"env"` 里这三行加进原来的 `"env"`，别整个覆盖。想换回原来的样子，删掉这三行。
+
+## 卡住了？
+
+<Q q="报 401？">
+`ANTHROPIC_AUTH_TOKEN` 填错了，或者填成了管理中心登录 Key。
+</Q>
+<Q q="报「模型不存在」，或者 /model 里找不到想要的模型？">
+你服务器上没有这个模型。只接了 ChatGPT 的话，选 `gpt-…` 开头的。哪些账号带 Claude 的模型、各有什么坑，见 [支持哪些模型](/models/)。
+</Q>
+<Q q="Claude Code 还是让我登录 Claude 账号？">
+环境变量没设上。多半是换了一个新终端窗口。重新设一遍，或者写进 settings.json。
+</Q>
+<Q q="地址填了 /v1，连不上？">
+Claude Code 自己会在后面接 `/v1/messages`，地址填 `https://你的IP:8318` 就行。
+</Q>

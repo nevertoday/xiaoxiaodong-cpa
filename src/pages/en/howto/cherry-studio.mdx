@@ -1,0 +1,56 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: cherry-studio
+time: 5 minutes
+for: Anyone who wants a desktop chat app
+step: 4
+description: Add a provider in Cherry Studio with your server's address and API key, fetch the models, and start chatting.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Cherry Studio is a free desktop chat app for Windows and Mac. Give it your server's address and key, and you can switch between the models of every account you added. It's the simplest first tool to connect.
+
+## What you need
+
+- The "API key" from your login-info file;
+- Your server's IP;
+- Cherry Studio installed, from its site at [cherry-ai.com](https://www.cherry-ai.com/).
+
+## Steps
+
+1. Open Cherry Studio's settings, go to the model services page and add a new provider.
+2. Give it any **name**, such as `CLIProxyAPI`, and set the **provider type** to **OpenAI**.
+3. **API key**: paste the "API key" from your login-info file.
+4. **API address**: enter `https://YOUR-IP:8318`. Cherry Studio adds `/v1` itself. If it won't connect, try the full `https://YOUR-IP:8318/v1`.
+5. Click **Manage** or fetch the model list, and add the models you want, such as `gpt-6-luna`.
+6. Click **Check** next to the API key, pick a model and run the test.
+7. Switch the provider on, go back to the chat page, choose a model under CLIProxyAPI at the top, and ask away.
+
+<Callout type="ok">
+The check reports success, and a message in the chat gets an answer.
+</Callout>
+
+<Callout type="tip">
+Cherry Studio's screens change between versions. Look for "model services", "add provider" and "API address" and you're in the right place.
+</Callout>
+
+## Switching models
+
+The model list is your server's list. After adding a new account, fetch the list again under **Manage** and the new models appear. Ask the same question with a few models and keep the one you like.
+
+## Stuck?
+
+<Q q="The check fails?">
+First open `https://YOUR-IP:8318/v1/models?key=YOUR-API-KEY` in your browser. If it lists models, the server is fine. Then look at the address in Cherry Studio and try it both with and without `/v1`.
+</Q>
+<Q q="It says 401?">
+Wrong API key, or the management login key entered by mistake.
+</Q>
+<Q q="Fetching the model list returns nothing?">
+Your server has no accounts yet. Go back to [step 2 of the main guide](/en/guide/2-accounts/) and add one.
+</Q>
+<Q q="A 429 in the middle of a chat?">
+That account's quota is used up. Switch to a model from another account, or wait for it to reset; **Quota Management** in the management center shows when.
+</Q>

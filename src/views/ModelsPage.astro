@@ -1,0 +1,147 @@
+---
+// 支持哪些模型（中英文共用）：先一句话结论，再一张总表（你手上有什么 → 能不能接），每个账号一节（怎么接、坑、模型清单、出处），
+// 最后是接了什么都做不到的事、怎么看自己服务器上的清单。事实在 data/accounts.js，模型名在 data/catalog.json（scripts/models.mjs）。
+import Site from "../layouts/Site.astro";
+import Copy from "../components/Copy.astro";
+import Sources from "../components/Sources.astro";
+import { ACCOUNTS, LIMITS, VERDICTS, HOW, CHECKED } from "../data/accounts.js";
+import catalog from "../data/catalog.json";
+import { howtoHref, stepHref, STEPS, langOf, t } from "../data/nav.js";
+import { inline } from "../lib/md.js";
+const lang = langOf(Astro.url.pathname);
+const en = lang === "en";
+const L = en
+  ? {
+      title: "Supported models", h1: "Which accounts and models work",
+      lead: "In one line: **a ChatGPT account is enough**, and the free plan works. Find what you already have in the table, then read its section.",
+      checked: (tag, date, cdate) => `Checked against CLIProxyAPI ${tag} (released ${date}); model lists fetched ${cdate}. The program refreshes its list every 3 hours, so your server may differ slightly: it always has the final say.`,
+      sumH: "At a glance", have: "What you have", verdict: "Verdict", how: "How to add", count: "Models",
+      count_n: (n) => `${n}`, count_any: "Your choice", count_none: "—",
+      need: "You need", addH: "How", models: (n) => `Show the ${n} models`, plan: "Plan", prefixNote: (p) => `Type the \`${p}\` prefix in front of each name.`,
+      howto: "Step by step", src: "Source", outTag: { image: "image", video: "video", audio: "speech" },
+      limitsH: "What no account can do", limitsP: "These are limits of the program itself, whatever account you add.",
+      mineH: "What your own server supports", mineP: "The list above is what the program can do. What your server actually serves depends on the accounts you added. Two ways to look:",
+      mine: ["In the management center, open **Auth files** (sign-in accounts) or **AI providers** (keys); each entry lists its models.", "Or ask the API directly; it lists only the models of accounts you've added, so a brand-new server returns an empty list:"],
+      legendH: "What the verdicts mean",
+      legend: { best: "The author's pick; start here.", ok: "Works as is.", caveat: "Works, but read the catch first.", dont: "Technically possible; don't do it.", no: "The current version can't." },
+    }
+  : {
+      title: "支持哪些模型", h1: "哪些账号、哪些模型能用",
+      lead: "一句话：**有一个 ChatGPT 账号就够了**，免费版也行。在下面的表里找你手上有的，再看那一节。",
+      checked: (tag, date, cdate) => `按 CLIProxyAPI ${tag}（${date} 发布）的源码核对，模型清单拉取于 ${cdate}。程序每 3 小时更新一次清单，你服务器上的可能略有不同，以它为准。`,
+      sumH: "一眼看懂", have: "你手上有什么", verdict: "结论", how: "怎么接", count: "模型",
+      count_n: (n) => `${n} 个`, count_any: "你自己定", count_none: "—",
+      need: "要有", addH: "怎么接", models: (n) => `展开 ${n} 个模型`, plan: "订阅等级", prefixNote: (p) => `每个名字前面都要加 \`${p}\`。`,
+      howto: "图文步骤", src: "出处", outTag: { image: "出图", video: "视频", audio: "语音" },
+      limitsH: "接了什么账号都做不到的事", limitsP: "这些是程序本身的限制，和你接了哪家账号无关。",
+      mineH: "看你自己的服务器支持哪些", mineP: "上面说的是程序能做什么。你的服务器实际能用哪些，取决于你加了哪些账号。两种看法：",
+      mine: ["在管理中心打开「认证文件」（登录的账号）或「AI 提供商」（填的 Key），每一项都列着它的模型。", "或者直接问接口。它只列你已经加了的账号的模型，所以刚装好、还没加账号的服务器会返回空列表："],
+      legendH: "结论是什么意思",
+      legend: { best: "作者的首选，从这里开始。", ok: "直接能用。", caveat: "能用，但先看清楚坑。", dont: "技术上能接，但别这么做。", no: "当前版本做不到。" },
+    };
+
+/** 一个模型的标签：出图、视频、语音（只标文字以外的产出） */
+const kindOf = (m) => (m.out ?? []).filter((o) => o !== "text").map((o) => L.outTag[o] ?? o);
+const builtinKind = (id) => [/image/.test(id) ? L.outTag.image : /video/.test(id) ? L.outTag.video : /tts/.test(id) ? L.outTag.audio : null].filter(Boolean);
+/** 一个账号能用的模型：分订阅等级的（ChatGPT）按等级分组；再加上写死在源码里的那几个 */
+const groupsOf = (a) => {
+  const base = a.plans
+    ? a.plans.map((p) => ({ label: en ? p.en : p.zh, list: catalog.sections[p.catalog] ?? [] }))
+    : a.catalog ? [{ label: null, list: catalog.sections[a.catalog] ?? [] }] : [];
+  const extra = a.builtin ? catalog.builtin[a.builtin].map((id) => ({ id, name: id, kinds: builtinKind(id) })) : [];
+  const withKinds = base.map((g) => ({ ...g, list: g.list.map((m) => ({ ...m, kinds: kindOf(m) })) }));
+  const kinds = [...new Set(extra.flatMap((m) => m.kinds))].join(en ? ", " : "、");
+  return extra.length ? [...withKinds, { label: en ? `Built into the program (${kinds})` : `写在程序里的（${kinds}）`, list: extra }] : withKinds;
+};
+const countOf = (a) => new Set(groupsOf(a).flatMap((g) => g.list.map((m) => m.id))).size;
+for (const a of ACCOUNTS) for (const p of a.plans ?? []) if (!catalog.sections[p.catalog]) throw new Error(`catalog.json 里没有 ${p.catalog}`);
+for (const a of ACCOUNTS) if (a.catalog && !catalog.sections[a.catalog]) throw new Error(`catalog.json 里没有 ${a.catalog}`);
+
+const anchor = (a) => `a-${a.id}`;
+const headings = [
+  { slug: "summary", text: L.sumH, depth: 2 },
+  { slug: "accounts", text: en ? "Account by account" : "逐个看", depth: 2 },
+  { slug: "limits", text: L.limitsH, depth: 2 },
+  { slug: "mine", text: L.mineH, depth: 2 },
+];
+---
+<Site title={L.title} description={en ? "Which AI accounts and models CLIProxyAPI supports, which it doesn't, and why — with sources." : "CLIProxyAPI 支持哪些 AI 账号和模型、哪些不支持、为什么，每一条都有出处。"} headings={headings}>
+  <article class="xxd-prose models">
+    <h1>{L.h1}</h1>
+    <p class="models__lead" set:html={inline(L.lead)} />
+    <p class="models__checked"><i data-xxd-icon="ShieldCheck" data-size="14"></i><span>{L.checked(CHECKED.tag, catalog.release.date, catalog.checked)}</span></p>
+
+    <h2 id="summary">{L.sumH}</h2>
+    <div class="xxd-table-wrap">
+      <table class="xxd-table" data-density="compact">
+        <thead><tr><th>{L.have}</th><th>{L.verdict}</th><th>{L.how}</th><th class="num">{L.count}</th></tr></thead>
+        <tbody>
+          {ACCOUNTS.map((a) => {
+            const v = VERDICTS[a.verdict];
+            const n = a.catalog || a.plans ? countOf(a) : null;
+            return (
+              <tr>
+                <td><a href={`#${anchor(a)}`}>{en ? a.name.en : a.name.zh}</a></td>
+                <td><span class="xxd-badge" data-tone={v.tone} data-variant={a.verdict === "best" ? "solid" : undefined}>{en ? v.en : v.zh}</span></td>
+                <td class="models__how">{a.how ? (en ? HOW[a.how].short.en : HOW[a.how].short.zh) : "—"}</td>
+                <td class="num">{a.verdict === "no" || a.verdict === "dont" ? L.count_none : n != null ? L.count_n(n) : L.count_any}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <dl class="models__legend" aria-label={L.legendH}>
+      {Object.entries(VERDICTS).map(([k, v]) => <div><dt><span class="xxd-badge" data-tone={v.tone} data-variant={k === "best" ? "solid" : undefined}>{en ? v.en : v.zh}</span></dt><dd>{L.legend[k]}</dd></div>)}
+    </dl>
+
+    <h2 id="accounts">{en ? "Account by account" : "逐个看"}</h2>
+    {ACCOUNTS.map((a) => {
+      const v = VERDICTS[a.verdict];
+      const groups = groupsOf(a);
+      const n = groups.reduce((s, g) => s + g.list.length, 0);
+      return (
+        <section class="acct" id={anchor(a)} data-verdict={a.verdict}>
+          <h3>{en ? a.name.en : a.name.zh}<span class="xxd-badge" data-tone={v.tone} data-variant={a.verdict === "best" ? "solid" : undefined}>{en ? v.en : v.zh}</span></h3>
+          <dl class="acct__facts">
+            <div><dt>{L.need}</dt><dd>{en ? a.have.en : a.have.zh}</dd></div>
+            {a.how && <div><dt>{L.addH}</dt><dd>{en ? HOW[a.how].en : HOW[a.how].zh}{a.howto && <> · <a class="xxd-link" href={howtoHref(a.howto, lang)}>{L.howto}</a></>}</dd></div>}
+          </dl>
+          <p set:html={inline(en ? a.note.en : a.note.zh)} />
+          {a.models && <p class="acct__models-text" set:html={inline(en ? a.models.en : a.models.zh)} />}
+          {n > 0 && a.verdict !== "dont" && (
+            <details class="xxd-collapse acct__models">
+              <summary>{L.models(countOf(a))}</summary>
+              {a.prefix && <p set:html={inline(L.prefixNote(a.prefix))} />}
+              {groups.map((g) => (
+                <>
+                  {g.label && <p class="acct__plan">{g.label}</p>}
+                  <ul class="acct__ids">{g.list.map((m) => <li><code class="xxd-code-inline">{a.prefix ?? ""}{m.id}</code>{m.kinds.map((k) => <span class="xxd-badge">{k}</span>)}</li>)}</ul>
+                </>
+              ))}
+            </details>
+          )}
+          <Sources list={a.src} />
+        </section>
+      );
+    })}
+
+    <h2 id="limits">{L.limitsH}</h2>
+    <p>{L.limitsP}</p>
+    <ul class="xxd-list limits">
+      {LIMITS.map((x) => {
+        const [what, why] = en ? x.en : x.zh;
+        return <li class="xxd-list__item"><div class="xxd-list__main"><div class="xxd-list__title">{what}</div><div class="xxd-list__meta" set:html={inline(why)} /><Sources list={x.src} /></div></li>;
+      })}
+    </ul>
+
+    <h2 id="mine">{L.mineH}</h2>
+    <p>{L.mineP}</p>
+    <ol>
+      <li set:html={inline(L.mine[0])} />
+      <li>{L.mine[1]}</li>
+    </ol>
+    <Copy id="list-models" lang="bash" title={en ? "List your server's models" : "列出你服务器上的模型"} code={en ? `curl -s https://YOUR-IP:8318/v1/models -H "Authorization: Bearer YOUR-API-KEY"` : `curl -s https://你的IP:8318/v1/models -H "Authorization: Bearer 你的API Key"`} />
+    <p><a class="xxd-link" href={stepHref(STEPS[3], lang)}>{en ? `Step 3: ${t(STEPS[3], "title", lang)}` : `第 3 步：${t(STEPS[3], "title", lang)}`}</a></p>
+  </article>
+</Site>

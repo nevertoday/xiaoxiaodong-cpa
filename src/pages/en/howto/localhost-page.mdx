@@ -1,0 +1,57 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: localhost-page
+time: 2 minutes
+for: Anyone stuck on a localhost page while signing in ChatGPT, Grok and similar accounts
+step: 2
+description: Landing on a localhost address that won't load after authorizing is expected. Copy the full URL back into the management center.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import { ACCOUNTS } from "../../../data/accounts.js";
+import { modelsHref } from "../../../data/nav.js";
+
+export const off = (a) => a.verdict === "dont" || a.verdict === "no";
+export const Names = ({ how }) => <>{ACCOUNTS.filter((a) => a.how === how && !off(a)).map((a, i) => <>{i > 0 && ", "}<a href={`${modelsHref("en")}#a-${a.id}`}>{a.name.en}</a></>)}</>;
+
+## It's expected, nothing failed
+
+When you add an account with <Term k="OAuth" />, the provider ends by sending your browser to an address like `http://localhost:…/callback?code=…&state=…`. `localhost` means "this computer". The program runs on your server, not on your computer, so nothing on your computer is waiting for that address and the page won't load.
+
+But the address itself is what you need: the `code` in it is the provider's authorization code. Hand it to your server and the sign-in completes.
+
+## What to do
+
+1. **Don't close or refresh the page.**
+2. Click the browser's address bar, select everything and copy it, from `http` to the very end.
+3. Go back to **OAuth Login** in the management center, find **Callback URL** under the provider you're adding, and paste it.
+4. Click **Submit Callback URL**.
+5. Wait for the success message.
+
+<Callout type="warn">
+You have 5 minutes from clicking the start button. If time runs out, start the sign-in again and use the new URL.
+</Callout>
+
+<Callout type="ok">
+**Auth Files** has a new entry: the account you just added.
+</Callout>
+
+The port number in the address differs by provider (ChatGPT's is `1455`). Copy it exactly as it is and change nothing.
+
+## Which providers need this
+
+- **Paste the URL back:** <Names how="paste" />. Grok's page sometimes shows only a code; pasting that code works too.
+- **Nothing to paste:** <Names how="code" />. These sign in with a code: enter the **device code** the management center shows on the provider's page.
+
+## Stuck?
+
+<Q q="It asks for the complete callback URL?">
+The URL wasn't copied whole; usually only the first part was. Click the address bar, select all, and copy again.
+</Q>
+<Q q="It says the callback doesn't belong to the current sign-in?">
+That's the URL from an earlier attempt. Start the sign-in again and use the URL from this new attempt.
+</Q>
+<Q q="The address bar turned into a search page?">
+Some browsers search when an address won't load. Press Back to return to the `localhost` address and copy it then, or find it in your browser history.
+</Q>

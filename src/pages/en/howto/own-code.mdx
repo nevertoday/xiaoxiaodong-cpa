@@ -1,0 +1,127 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: own-code
+time: 10 minutes
+for: Anyone who writes a little Python or JavaScript
+step: 4
+description: Use OpenAI's official library with your CLIProxyAPI to send a message and make an image, with the key kept in an environment variable.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Tabs from "../../../components/Tabs.astro";
+
+export const PY_CHAT = `import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://YOUR-IP:8318/v1", api_key=os.environ["CPA_API_KEY"])
+
+r = client.chat.completions.create(
+    model="gpt-6-luna",
+    messages=[{"role": "user", "content": "Introduce yourself in one sentence."}],
+)
+print(r.choices[0].message.content)`;
+export const JS_CHAT = `import OpenAI from "openai";
+
+const client = new OpenAI({ baseURL: "https://YOUR-IP:8318/v1", apiKey: process.env.CPA_API_KEY });
+
+const r = await client.chat.completions.create({
+  model: "gpt-6-luna",
+  messages: [{ role: "user", content: "Introduce yourself in one sentence." }],
+});
+console.log(r.choices[0].message.content);`;
+export const PY_IMAGE = `import base64, os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://YOUR-IP:8318/v1", api_key=os.environ["CPA_API_KEY"])
+
+img = client.images.generate(
+    model="gpt-image-2",
+    prompt="A shiba inu waiting at an airport gate, watercolor",
+    size="1024x1024",
+)
+with open("dog.png", "wb") as f:
+    f.write(base64.b64decode(img.data[0].b64_json))
+print("Saved dog.png")`;
+
+Your server is <Term k="OpenAI 兼容" text="OpenAI-compatible" />, so OpenAI's official library works with two changes: the address becomes your server's, and the key becomes your server's API key.
+
+## 1. Put the key in an environment variable
+
+Keep the key out of your code, so it can't ride along the day you push that code to GitHub. Set it first in Terminal (Mac) or PowerShell (Windows):
+
+<Tabs id="os" label="Pick your system" items={[["mac", "Mac"], ["win", "Windows"]]}>
+<div slot="mac">
+
+<Copy id="env-mac" lang="bash" title="Mac Terminal" code={`export CPA_API_KEY="YOUR-API-KEY"`} />
+
+</div>
+<div slot="win">
+
+<Copy id="env-win" lang="powershell" title="Windows PowerShell" code={`$env:CPA_API_KEY = "YOUR-API-KEY"`} />
+
+</div>
+</Tabs>
+
+It lasts only for that terminal window, so run the programs below in the same one.
+
+## 2. Send a message
+
+<Tabs id="lang" label="Pick a language" items={[["py", "Python"], ["js", "JavaScript"]]}>
+<div slot="py">
+
+Install the library with `pip install openai`. Save this as `hello.py` and run `python hello.py`:
+
+<Copy id="py-chat" lang="python" title="hello.py" code={PY_CHAT} />
+
+</div>
+<div slot="js">
+
+Install the library with `npm install openai`. Save this as `hello.mjs` and run `node hello.mjs`:
+
+<Copy id="js-chat" lang="javascript" title="hello.mjs" code={JS_CHAT} />
+
+</div>
+</Tabs>
+
+<Callout type="ok">
+It prints a one-sentence answer from the model.
+</Callout>
+
+`gpt-6-luna` is on every ChatGPT plan. With a different account, use a name from your own list.
+
+## 3. Make an image
+
+This needs a ChatGPT account (free works). The image models are the `gpt-image-…` ones; this uses `gpt-image-2`:
+
+<Copy id="py-image" lang="python" title="image.py" code={PY_IMAGE} />
+
+An image can take a few tens of seconds; that's normal. It comes back as base64, and the last lines write it to a file.
+
+A Grok account works with the image endpoint too, using the `grok-imagine-image` models. Gemini's image models don't use this endpoint; they return images inside a chat.
+
+## Which endpoints exist
+
+| To do this | Endpoint | Notes |
+|---|---|---|
+| Chat | `/v1/chat/completions`, `/v1/responses` | Every account |
+| Make or edit images | `/v1/images/generations`, `/v1/images/edits` | Only `gpt-image-…`, `grok-imagine-image…`, and compatible models you marked as image models |
+| List models | `/v1/models` | Only models of accounts you added |
+
+There are no endpoints for embeddings, speech-to-text, file uploads or batches. The full list: [What no account can do](/en/models/#limits).
+
+## Stuck?
+
+<Q q="KeyError: 'CPA_API_KEY', or it says no API key was given?">
+The environment variable isn't set, or the program ran in a different terminal window. Go back to part 1 and set it in the same window.
+</Q>
+<Q q="It says 401?">
+Wrong key, or the management login key.
+</Q>
+<Q q="It says model_not_found?">
+The `model` name isn't on your server's list. Open `https://YOUR-IP:8318/v1/models?key=YOUR-API-KEY` and pick one.
+</Q>
+<Q q="Image generation returns 400?">
+That model can't use the image endpoint. Switch to one of the `gpt-image-…` models, and make sure you've added a ChatGPT account.
+</Q>

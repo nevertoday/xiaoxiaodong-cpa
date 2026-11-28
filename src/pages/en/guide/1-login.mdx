@@ -1,0 +1,75 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 1
+need: Your login-info file; a browser on your computer
+description: Open the CLIProxyAPI management center with the address and management login key from your login-info file, and learn the left-hand menu.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Q from "../../../components/Q.astro";
+
+## What this step is
+
+The management center is CLIProxyAPI's admin web page. You add accounts, check their status and see your quota there. In this step you sign in and look around.
+
+## Find four things in your login-info file
+
+Open the login-info file on your desktop and find the "CLIProxyAPI" section:
+
+| Line in the file | Looks like | Used for |
+|---|---|---|
+| Management center | `https://YOUR-IP:8318/management.html` | The admin page you open in a browser |
+| Management login key | A long string of letters and digits | Signing in to the admin page. **You need it now** |
+| API base URL | `https://YOUR-IP:8318/v1` | Entered into tools in steps 3 and 4; see <Term k="Base URL" /> |
+| API key | A string starting with `sk-` | Entered into tools in steps 3 and 4; see <Term k="API Key" text="API key" /> |
+
+<Callout type="warn" title="Keep the two keys apart">
+The management login key only opens the admin page. The API key only goes into AI tools. Swap them and neither works.
+</Callout>
+
+## Sign in
+
+1. Open the "Management center" address in your browser.
+2. Paste the management login key into the **Management Key** field and click **Login**. Leave the connection address alone; it uses the current one.
+3. On a shared computer, leave **Remember password** unticked.
+
+<Callout type="ok">
+The dashboard opens, with a menu down the left side.
+</Callout>
+
+## The left-hand menu
+
+This is the menu in management center v1.29.2. Names may shift between versions; the jobs stay the same.
+
+| Menu | What it's for |
+|---|---|
+| Dashboard | The service's version and status |
+| OAuth Login | Add an account by signing in: ChatGPT, Kimi, Grok and others. Most of step 2 happens here |
+| Auth Files | Every signed-in account, with its status; click **Models** to see what that account can use |
+| AI Providers | Add an account by pasting an API key: Gemini, DeepSeek, OpenRouter and others |
+| Quota Management | How much quota each signed-in account has left, and when it resets |
+| Config Panel | The program's settings. Leave alone anything you don't understand |
+
+On a new server, **Auth Files** is empty and says "No credentials yet". That's expected; you add one in the next step.
+
+## Stuck?
+
+<Q q="The page won't open?">
+Check that the address starts with `https://`, uses port `8318` and ends in `/management.html`. Then check that your current network reaches the server: if the line from the VPS guide works, this usually does too.
+</Q>
+<Q q="It says the management key is missing or invalid?">
+The key was copied with a space or line break around it, or you pasted the API key instead. Copy the "Management login key" line again.
+</Q>
+<Q q="It says access denied, or that my IP is temporarily banned?">
+Five wrong keys in a row block your IP for 30 minutes. Wait half an hour, then sign in with the right key.
+</Q>
+<Q q="I can't find my login-info file?">
+If `ssh your-name` still gets you into the server, ask Codex to export a fresh login-info file for you.
+</Q>
+
+<Checkpoint id="login" items={[
+  "I found the four CLIProxyAPI lines in my login-info file",
+  "I signed in to the management center with the management login key and can see the menu",
+  "I know the API key is the other one, saved for step 3",
+]} />

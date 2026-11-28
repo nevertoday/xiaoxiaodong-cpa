@@ -1,0 +1,69 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: add-codex
+time: 5 minutes
+for: Anyone with a ChatGPT account (free works)
+step: 2
+description: Add your ChatGPT account to CLIProxyAPI with an OAuth sign-in, see how your plan decides the models, and add a second account.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import catalog from "../../../data/catalog.json";
+
+export const n = (sec) => catalog.sections[sec].length;
+export const images = catalog.builtin.codex.filter((id) => id.startsWith("gpt-image")).length;
+
+A ChatGPT account is the easiest one to add, and the free plan works. It's the author's main account, especially for images. The management center calls it "Codex" because the program signs in the same way OpenAI's Codex does.
+
+## Your plan decides the models
+
+| Plan | Chat and coding models | Image models (`gpt-image-…`) |
+|---|---|---|
+| Free | {n("codex-free")} | {images} |
+| Plus, Team, Pro (currently the same list) | {n("codex-plus")} | {images} |
+
+The exact names for each plan are in [the ChatGPT section of Supported models](/en/models/#a-codex). `gpt-6-luna` is on every plan, which makes it handy for testing. It all spends your own account's <Term k="额度" text="quota" />; connecting adds none.
+
+## Steps
+
+1. **Check which ChatGPT account your browser is signed in to.** The sign-in page may use that one without asking. To connect a different account, sign out on chatgpt.com and sign in to the right one first.
+2. In the management center, click **OAuth Login** on the left, find **Codex OAuth** and click **Start Codex Login**.
+3. Click **Open Link**. Or click **Copy Link** and open it in the browser where you're signed in to ChatGPT.
+4. Sign in on that page and approve.
+5. The browser lands on something like `http://localhost:1455/auth/callback?code=…` that won't load. **That's expected. Don't close it.**
+6. Click the address bar, select everything and copy it, from `http` to the very end.
+7. Back in the management center, paste it into **Callback URL** and click **Submit Callback URL**. You have 5 minutes from step 2.
+8. Wait for the success message.
+
+<Callout type="ok">
+Click **Auth Files** on the left: there's a new Codex entry. Its **Models** button shows the list this account can use.
+</Callout>
+
+## Add a second ChatGPT account
+
+You can, as long as it's yours. With several accounts from the same provider, the program takes turns by default, so when one runs out of quota the others carry on.
+
+To do it, sign out of the first account in your browser, sign in to the second, and repeat from step 2.
+
+<Callout type="no">
+Don't add family's or friends' ChatGPT accounts, and don't share the API. The quota drains fast, and it may break OpenAI's terms of use.
+</Callout>
+
+## Stuck?
+
+<Q q="I'm on the localhost page and don't know what to do?">
+See [After authorizing, you land on a localhost page that won't open](/en/howto/localhost-page/).
+</Q>
+<Q q="Pasting it back fails?">
+More than 5 minutes passed, the URL wasn't copied whole, or it's from an earlier attempt. Click **Start Codex Login** again and use the new URL.
+</Q>
+<Q q="The sign-in page won't load, or keeps spinning?">
+That page is on OpenAI's site. Check that your current network can open chatgpt.com.
+</Q>
+<Q q="It worked, but the model I want isn't there?">
+Your plan doesn't include it. Compare with the list in [the ChatGPT section](/en/models/#a-codex).
+</Q>
+<Q q="Will the free plan cost me anything?">
+No. It uses the free plan's allowance. When that runs out, wait for the reset; **Quota Management** in the management center shows when.
+</Q>

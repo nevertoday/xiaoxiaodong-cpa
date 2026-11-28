@@ -1,0 +1,11 @@
+---
+// 一条结论的出处：指到 CLIProxyAPI / 管理中心源码那几行（或文档页）的链接，点开就能核对
+import { srcUrl, srcLabel } from "../data/accounts.js";
+import { langOf } from "../data/nav.js";
+interface Props { list: string[] }
+const { list } = Astro.props;
+const en = langOf(Astro.url.pathname) === "en";
+---
+{list.length > 0 && (
+  <p class="acct__src"><span>{en ? "Source: " : "出处："}</span>{list.map((s, i) => <>{i > 0 && " · "}<a class="xxd-link" href={srcUrl(s)} target="_blank" rel="noopener">{srcLabel(s)}</a></>)}</p>
+)}

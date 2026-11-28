@@ -1,0 +1,69 @@
+---
+layout: ../../layouts/HowTo.astro
+slug: add-codex
+time: 5 分钟
+for: 有 ChatGPT 账号的人（免费版也行）
+step: 2
+description: 用 OAuth 登录把你的 ChatGPT 账号加进 CLIProxyAPI，看懂订阅等级决定哪些模型，加第二个账号。
+---
+import Callout from "../../components/Callout.astro";
+import Term from "../../components/Term.astro";
+import Q from "../../components/Q.astro";
+import catalog from "../../data/catalog.json";
+
+export const n = (sec) => catalog.sections[sec].length;
+export const images = catalog.builtin.codex.filter((id) => id.startsWith("gpt-image")).length;
+
+ChatGPT 账号是最省心的一个，免费版也能接。作者自己主要用它，尤其是做图。在管理中心里它叫「Codex」，因为程序用的是 OpenAI 给 Codex 的那套登录。
+
+## 你的订阅等级决定能用哪些模型
+
+| 订阅等级 | 聊天、写代码的模型 | 出图模型（`gpt-image-…`） |
+|---|---|---|
+| 免费版 | {n("codex-free")} 个 | {images} 个 |
+| Plus、Team、Pro（目前同一份） | {n("codex-plus")} 个 | {images} 个 |
+
+每个等级具体是哪些，见 [支持哪些模型的 ChatGPT 那一节](/models/#a-codex)。`gpt-6-luna` 每个等级都有，拿来测试最方便。用的是你账号自己的<Term k="额度" />，接进来不会多。
+
+## 步骤
+
+1. **先确认浏览器里登录的是哪个 ChatGPT 账号。** 授权页可能直接用浏览器里已经登录的那个。要接别的账号，先在 chatgpt.com 退出、换成要接的那个。
+2. 登录管理中心，左边点「OAuth 登录」，找到「Codex OAuth」，点「开始 Codex 登录」。
+3. 点「打开链接」。也可以点「复制链接」，贴到你登录了 ChatGPT 的那个浏览器里打开。
+4. 在授权页登录，同意授权。
+5. 浏览器跳到 `http://localhost:1455/auth/callback?code=…` 这样的网址，显示打不开。**正常，别关。**
+6. 点一下地址栏，全选，复制。从 `http` 开头一直到最后，一个字都不能少。
+7. 回到管理中心，贴进「回调 URL」，点「提交回调 URL」。从第 2 步开始算，要在 5 分钟内贴回去。
+8. 等它显示「认证成功」。
+
+<Callout type="ok">
+左边点「认证文件」，多了一项 Codex 的账号。点它的「模型」，能看到这个账号能用的模型清单。
+</Callout>
+
+## 加第二个 ChatGPT 账号
+
+可以，只加你自己的。同一家有几个账号，程序默认轮流用，一个号的额度用完了还有别的号。
+
+做法：在浏览器里退出第一个账号、登录第二个，再从上面第 2 步做一遍。
+
+<Callout type="no">
+别把家人、朋友的 ChatGPT 账号放进来，也别把接口分给别人用。额度会很快用完，还可能违反 OpenAI 的使用条款。
+</Callout>
+
+## 卡住了？
+
+<Q q="跳到 localhost 那一页，不知道怎么办？">
+见 [授权后跳到打不开的 localhost 页面](/howto/localhost-page/)。
+</Q>
+<Q q="贴回去提示失败？">
+超过了 5 分钟、网址没复制全，或者用的是上一次的旧网址。重新点「开始 Codex 登录」，用这一次的新网址。
+</Q>
+<Q q="授权页打不开，或者一直转圈？">
+授权页在 OpenAI 的网站上。确认你现在的网络能打开 chatgpt.com。
+</Q>
+<Q q="认证成功了，但没有我想要的模型？">
+你的订阅等级里没有它。对照 [ChatGPT 那一节](/models/#a-codex) 的清单看看。
+</Q>
+<Q q="免费版会被扣钱吗？">
+不会。用的是免费版的额度，用完了等它恢复，在管理中心「额度管理」能看到什么时候恢复。
+</Q>

@@ -1,0 +1,90 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: claude-code
+time: 5 minutes
+for: Anyone who wants Claude Code with a ChatGPT or other account behind it
+step: 4
+description: Set three environment variables so Claude Code goes through your CLIProxyAPI on your ChatGPT account. First, the difference between using the tool and connecting a Claude subscription.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Tabs from "../../../components/Tabs.astro";
+
+export const CC_JSON = `{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://YOUR-IP:8318",
+    "ANTHROPIC_AUTH_TOKEN": "YOUR-API-KEY",
+    "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1"
+  }
+}`;
+
+## Two different things
+
+<Callout type="warn" title="The tool is fine; the subscription isn't">
+- **Pointing the Claude Code tool at your API: fine.** It runs on your ChatGPT account (or another account you added).
+- **Connecting a Claude subscription to CLIProxyAPI: not allowed.** Anthropic's policy forbids it.
+</Callout>
+
+With only a ChatGPT account, pick a model starting with `gpt-…` in Claude Code. Your server has no Claude models, so a Claude model name gets "model not found".
+
+## What you need
+
+- Claude Code installed on your computer, following [Anthropic's official docs](https://code.claude.com/docs/en/overview);
+- The "API key" from your login-info file;
+- A model name from your server's list, such as `gpt-6-luna`.
+
+## Set the variables, then start it
+
+In Terminal (Mac) or PowerShell (Windows), replace `YOUR-IP` and `YOUR-API-KEY` in the block below, paste it and press Enter. **The address has no `/v1`.**
+
+<Tabs id="os" label="Pick your system" items={[["mac", "Mac"], ["win", "Windows"]]}>
+<div slot="mac">
+
+<Copy id="cc-mac" lang="bash" title="Mac Terminal" code={`export ANTHROPIC_BASE_URL="https://YOUR-IP:8318"
+export ANTHROPIC_AUTH_TOKEN="YOUR-API-KEY"
+export CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1
+claude`} />
+
+</div>
+<div slot="win">
+
+<Copy id="cc-win" lang="powershell" title="Windows PowerShell" code={`$env:ANTHROPIC_BASE_URL = "https://YOUR-IP:8318"
+$env:ANTHROPIC_AUTH_TOKEN = "YOUR-API-KEY"
+$env:CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY = "1"
+claude`} />
+
+</div>
+</Tabs>
+
+Once Claude Code opens, type `/model`, choose a model your server has, such as `gpt-6-luna`, and ask it something.
+
+<Callout type="ok">
+Claude Code answers normally, using the model you picked.
+</Callout>
+
+Variables set this way only last for that terminal window. Open a new window and you set them again.
+
+## For regular use: settings.json
+
+To skip that every time, put them in Claude Code's settings file, `~/.claude/settings.json` (on Windows, `C:\Users\your-user-name\.claude\settings.json`):
+
+<Copy id="cc-json" lang="json" title="~/.claude/settings.json" code={CC_JSON} />
+
+If the file already has content, add just these three lines to its existing `"env"` instead of replacing the file. To undo, delete the three lines.
+
+## Stuck?
+
+<Q q="It says 401?">
+`ANTHROPIC_AUTH_TOKEN` is wrong, or it's the management login key.
+</Q>
+<Q q="It says model not found, or /model doesn't show the one I want?">
+Your server doesn't have that model. With only ChatGPT, choose one starting with `gpt-…`. Which accounts include Claude models, and their catches: [Supported models](/en/models/).
+</Q>
+<Q q="Claude Code still asks me to sign in to a Claude account?">
+The variables aren't set, usually because this is a new terminal window. Set them again, or use settings.json.
+</Q>
+<Q q="I added /v1 to the address and it won't connect?">
+Claude Code appends `/v1/messages` itself, so the address is just `https://YOUR-IP:8318`.
+</Q>

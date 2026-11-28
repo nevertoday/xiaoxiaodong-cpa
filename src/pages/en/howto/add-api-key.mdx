@@ -1,0 +1,73 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: add-api-key
+time: 5 minutes
+for: Anyone with a DeepSeek, Zhipu, OpenRouter or similar API key
+step: 2
+description: Connect API keys from DeepSeek, Zhipu GLM, OpenRouter, SiliconFlow and similar services to CLIProxyAPI as OpenAI-compatible providers, and where the other kinds of key go.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Services such as DeepSeek, Zhipu GLM, OpenRouter and SiliconFlow can only come in as <Term k="OpenAI 兼容" text="OpenAI-compatible" /> providers. They bill by usage, the money comes off your balance with them, and quality and terms are theirs too.
+
+## The two things you need
+
+- **That provider's API key.** Create one in the provider's dashboard.
+- **That provider's OpenAI-compatible address.** A few common ones:
+
+| Service | Enter as **Base URL** |
+|---|---|
+| DeepSeek | `https://api.deepseek.com/v1` |
+| OpenRouter | `https://openrouter.ai/api/v1` |
+| Zhipu (GLM) | `https://open.bigmodel.cn/api/paas/v4` |
+| SiliconFlow | `https://api.siliconflow.cn/v1` |
+
+The provider's own docs have the final word. The program appends `/chat/completions` to this address, so enter everything up to just before `/chat/completions`.
+
+## Steps
+
+1. Sign in to the management center, click **AI Providers** on the left, add a provider and choose **OpenAI Compatible**.
+2. **Name**: anything you'll recognize, such as `deepseek`.
+3. **Base URL**: that provider's address from the table.
+4. **API key**: paste the provider's key.
+5. **Models**: click **Fetch from endpoint** and the management center pulls the provider's model list. Tick the ones you want and click **Apply**. If nothing comes back, click **Add model** and type the names from the provider's docs.
+6. Save.
+
+<Callout type="ok">
+Open `https://YOUR-IP:8318/v1/models?key=YOUR-API-KEY` in your browser: the models you ticked are on the list.
+</Callout>
+
+In your tools, use the model names exactly as that list shows them.
+
+## Image models need a tick
+
+If the provider has image models and you want them through the image endpoint (`/v1/images/generations`), tick **Allow image endpoints** on that model. Without the tick, the image endpoint won't accept it.
+
+## Where other kinds of key go
+
+Not every key is OpenAI-compatible. These have their own entry under **AI Providers**:
+
+| Your key | Entry | Notes |
+|---|---|---|
+| OpenAI Platform API key | **Codex** | Pay as you go, separate from a ChatGPT plan; see [this section](/en/models/#a-openai-key) |
+| Gemini API key | **Gemini** | See [Add a Google (Gemini) account](/en/howto/add-gemini/) |
+| xAI (Grok) API key | **xAI** | You can also sign in with a Grok account; see [this section](/en/models/#a-xai) |
+| Anthropic (Claude) API key | **Claude** | Works, but the author advises against it; [here's why](/en/models/#a-claude-key) |
+
+<Callout type="warn" title="Sponsor relays are ads">
+The one-click "sponsor relays" under **AI Providers** are ads, not CLIProxyAPI features. Whether you buy from them has nothing to do with this guide.
+</Callout>
+
+## Stuck?
+
+<Q q="Fetch from endpoint finds nothing, or says the endpoint returned no models?">
+Usually the address is off: an extra or missing `/v1`, or `/chat/completions` typed in as well. A wrong key does it too. Check against the provider's docs.
+</Q>
+<Q q="Calls fail with insufficient balance, 401 or 402?">
+Those come from the provider: the key is wrong or the account is out of credit. Top up on their site or use another key.
+</Q>
+<Q q="The model names differ from the provider's docs?">
+In your tools, use the names your `/v1/models` list shows. Those are the names your server knows.
+</Q>
