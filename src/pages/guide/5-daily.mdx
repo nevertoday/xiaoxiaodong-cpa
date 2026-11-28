@@ -46,9 +46,7 @@ import Q from "../../components/Q.astro";
 2. 添加一把新的（可以点「生成」），保存配置。
 3. 把工具里的 Key 换成新的，确认能用。
 4. 回来删掉旧的那把，保存。
-5. 把登录信息文件里「API Key」那一行也改成新的。
-
-注意：VPS 教程那边记的还是旧 Key。以后让 Codex 重新导出登录信息文件，导出来的还是旧的；跑 VPS 自检，「CLIProxyAPI /v1/models」那一项会报失败。这两处以你自己记下的新 Key 为准。
+5. 跟 Codex 说「我换了 CLIProxyAPI 的 API Key，重新保存登录信息」。它会先把最新的 VPS 工具传到服务器，再导出，桌面上的登录信息文件里就是新 Key 了。VPS 自检也按新 Key 检查。
 
 ## 别碰这两样
 

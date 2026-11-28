@@ -46,9 +46,7 @@ If you think your API key has leaked:
 2. Add a new key (**Generate** makes one for you) and save the configuration.
 3. Put the new key into your tools and check they work.
 4. Come back, delete the old key and save.
-5. Update the "API key" line in your login-info file too.
-
-Note that the VPS guide still remembers the old key. If you later ask Codex to export the login-info file again, it will print the old one, and the VPS self-check will report a failure on its CLIProxyAPI `/v1/models` item. In both places, go by the new key you wrote down.
+5. Tell Codex "I changed my CLIProxyAPI API key, save the login info again". It uploads the latest VPS tools to your server first and then exports, so the login-info file on your desktop shows the new key. The VPS self-check uses the new key too.
 
 ## Two things to leave alone
 
